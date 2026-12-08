@@ -8,7 +8,7 @@ const ARTICLES = [
     minutes: 1,
     brouillon: true,
     date: "2026-10-30",
-    corps: `<p>Conseil pour prendre du recul sur une situation salle des télé matrix</p>`
+    corps: `<p>Quand je suis dans le moulin à vent de la vie, j’ai du mal a ralentir, à peser les choses et prendre du recul pour agir sainement. Quand je suis calme et posé, comme maintenant, je m’imagine que pendant une situation de « crise », il me suffirait de penser à la salle des télé dans matrix, de cette façon je visualiserait toutes mes réactions plausibles avant de choisir la « bonne »</p>`
   },
   {
     id: "je-fais-les-choses-trop-vite",
