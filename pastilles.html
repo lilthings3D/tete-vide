@@ -43,25 +43,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .sitenav-ext{font-style:italic;}
   @media(max-width:600px){header.site{padding:10px 0 0;}.topbar{flex-wrap:wrap;padding-bottom:8px;}.brand{font-size:0.92rem;}.sitenav{width:100%;border-top:1px solid var(--rule);padding-top:8px;margin-top:6px;justify-content:center;flex-wrap:wrap;gap:4px;}.sitenav-link{font-size:0.7rem;padding:5px 11px;border:1px solid var(--rule);}.sitenav-link.current{background:var(--ink);color:var(--cream);border-color:var(--ink);}}
 
-  .masthead{text-align:center;padding:14px 24px 4px;}
-  .masthead .kicker{font-family:'Caveat',cursive;font-size:1.15rem;color:var(--ink-soft);transform:rotate(-2deg);}
-  .masthead h1{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(2rem,6vw,3.3rem);line-height:1;letter-spacing:-0.5px;}
-  .masthead h1 b{color:var(--accent);}
-  .masthead p{font-size:0.95rem;color:var(--ink-soft);margin-top:8px;}
-
-  main{max-width:980px;margin:0 auto;padding:28px 20px 70px;columns:3 260px;column-gap:18px;}
-  .pastille{break-inside:avoid;display:block;margin:0 0 18px;padding:26px 24px;border-radius:30px;font-family:'Newsreader',Georgia,serif;font-size:1.12rem;line-height:1.5;text-align:center;background:#f6ead2;}
-  .pastille:nth-child(5n+2){background:#efe3f2;}
-  .pastille:nth-child(5n+3){background:#e5eed8;}
-  .pastille:nth-child(5n+4){background:#f8e2d8;}
-  .pastille:nth-child(5n+5){background:#dfe8f4;}
-  .pastille.courte{font-size:1.4rem;}
-  .vide{text-align:center;color:var(--ink-soft);font-family:'Newsreader',Georgia,serif;font-style:italic;padding:40px 20px 90px;}
-
-  footer.site{border-top:1.5px solid var(--ink);text-align:center;padding:34px 24px 44px;color:var(--ink-soft);}
-  footer .f-nav{font-size:0.82rem;line-height:2;}
-  footer .f-nav a{color:var(--ink-soft);text-decoration:none;margin:0 9px;border-bottom:1px dotted var(--rule);white-space:nowrap;}
-  footer .f-nav a:hover{color:var(--ink);}
+  /* ===== le tas de pensées ===== */
+  html,body{height:100%;}
+  body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;}
+  header.site{flex:0 0 auto;}
+  .titre{flex:0 0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 18px;max-width:1180px;width:100%;margin:0 auto;}
+  .titre h1{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(1.15rem,4vw,1.7rem);line-height:1.15;}
+  .titre h1 b{color:var(--accent);}
+  .titre p{font-family:'Caveat',cursive;font-size:1.05rem;color:var(--ink-soft);line-height:1.1;}
+  .titre button{font-family:'Newsreader',Georgia,serif;font-size:0.9rem;border:1.5px solid var(--ink);background:var(--cream);color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;}
+  .titre button:hover{background:var(--ink);color:var(--cream);}
+  main{flex:1 1 auto;position:relative;overflow:hidden;min-height:0;touch-action:none;}
+  .pastille{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Newsreader',Georgia,serif;line-height:1.38;
+    box-shadow:0 2px 8px rgba(46,34,24,.16);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform;transition:box-shadow .2s;}
+  .pastille.prise{cursor:grabbing;box-shadow:0 14px 34px rgba(46,34,24,.3);}
+  .pastille.range{transition:transform .6s cubic-bezier(.2,.8,.25,1),box-shadow .2s;}
+  .vide{text-align:center;color:var(--ink-soft);font-family:'Newsreader',Georgia,serif;font-style:italic;padding:60px 20px;}
 </style>
 </head>
 <body>
@@ -79,32 +76,100 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </header>
 
-<section class="masthead">
-  <div class="kicker">Une phrase, et c'est tout</div>
-  <h1>Pastilles <b>de pensée</b></h1>
-  <p>Sans développement. À laisser fondre.</p>
-</section>
+<div class="titre">
+  <div><h1>Pastilles <b>de pensée</b></h1><p>Fouille, pousse, déplace.</p></div>
+  <button type="button" id="remuer">Remuer</button>
+</div>
 
-<main id="liste"></main>
-<p class="vide" id="vide" hidden>Rien à sucer pour l'instant. Les premières pastilles arrivent.</p>
-
-<footer class="site">
-  <nav class="f-nav"><a href="index.html">Réflexions</a><a href="histoires.html">Histoires</a><a href="pastilles.html">Pastilles</a><a href="jeux.html">Jeux</a><a href="plantes.html">Plantes</a><a href="lilthings3d.html">Impressions 3D</a><a href="apropos.html">À propos</a></nav>
-</footer>
+<main id="tas"></main>
+<p class="vide" id="vide" hidden>Rien à fouiller pour l'instant. Les premières pastilles arrivent.</p>
 
 <script>document.write('<script src="pastilles.js?v='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <script>
 (function(){
-  const list=(typeof PASTILLES!=="undefined"?PASTILLES:[]).filter(p=>!p.brouillon)
-    .sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-  const box=document.getElementById("liste");
-  list.forEach(p=>{
-    const el=document.createElement("blockquote");
-    el.className="pastille"+(p.texte.length<45?" courte":"");
-    el.textContent=p.texte;
-    box.appendChild(el);
+  const COULEURS=["#f6ead2","#efe3f2","#e5eed8","#f8e2d8","#dfe8f4","#fbf0b8","#f3d9e4","#d9efe9"];
+  const tas=document.getElementById("tas");
+  const hasard=(a,b)=>a+Math.random()*(b-a);
+  function melange(t){ for(let i=t.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [t[i],t[j]]=[t[j],t[i]]; } return t; }
+
+  const list=melange((typeof PASTILLES!=="undefined"?PASTILLES:[]).filter(p=>!p.brouillon));
+  if(!list.length){ tas.hidden=true; tas.style.display="none"; document.getElementById("remuer").hidden=true; document.getElementById("vide").hidden=false; return; }
+
+  let dessus=1;
+  const objets=list.map(p=>{
+    const el=document.createElement("div");
+    el.className="pastille"; el.textContent=p.texte;
+    el.style.background=COULEURS[Math.floor(Math.random()*COULEURS.length)];
+    tas.appendChild(el);
+    return {el,p,x:0,y:0,r:0,w:0,h:0,anim:0};
   });
-  if(!list.length){ box.hidden=true; box.style.display="none"; document.getElementById("vide").hidden=false; }
+
+  /* tailles tirées au sort, adaptées à la longueur de la phrase et à l'écran */
+  function tailler(o){
+    const petit=tas.clientWidth<600, n=o.p.texte.length, k=hasard(.82,1.28)*(petit?.72:1);
+    const police=(n<40?21:n<90?17:14.5)*k;
+    const rond=n<55&&Math.random()<.65;
+    const largeur=Math.min(tas.clientWidth-24, Math.round((n<40?150:n<90?205:260)*k));
+    Object.assign(o.el.style,{fontSize:police.toFixed(1)+"px",width:largeur+"px",height:"auto",padding:Math.round(18*k)+"px "+Math.round(20*k)+"px",borderRadius:Math.round(hasard(20,42))+"px"});
+    if(rond){ const d=Math.max(largeur,o.el.offsetHeight+20); Object.assign(o.el.style,{width:d+"px",height:d+"px",borderRadius:"50%"}); }
+    o.w=o.el.offsetWidth; o.h=o.el.offsetHeight;
+  }
+  const poser=o=>{ o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg)`; };
+  const borner=o=>{ const W=tas.clientWidth,H=tas.clientHeight;      // on garde toujours un bout attrapable
+    o.x=Math.max(-o.w*.4,Math.min(W-o.w*.6,o.x)); o.y=Math.max(-o.h*.35,Math.min(H-o.h*.5,o.y)); };
+
+  /* éparpillement : une grille secouée, pour couvrir tout l'écran sans que ça se voie */
+  function eparpiller(){
+    const W=tas.clientWidth,H=tas.clientHeight,n=objets.length;
+    const cols=Math.max(2,Math.round(Math.sqrt(n*W/H))), ligs=Math.ceil(n/cols);
+    const cases=melange([...Array(cols*ligs).keys()]);
+    melange(objets.slice()).forEach((o,i)=>{
+      const c=cases[i]%cols, l=Math.floor(cases[i]/cols);
+      o.x=(c+hasard(0,1))*W/cols-o.w/2; o.y=(l+hasard(0,1))*H/ligs-o.h/2;
+      o.x=Math.max(2,Math.min(W-o.w-2,o.x)); o.y=Math.max(2,Math.min(H-o.h-2,o.y));
+      o.r=hasard(-11,11); cancelAnimationFrame(o.anim);
+      o.el.style.zIndex=++dessus; poser(o);
+    });
+  }
+
+  objets.forEach(o=>{
+    let id=null,dx=0,dy=0,vx=0,vy=0,t=0;
+    o.el.addEventListener("pointerdown",e=>{
+      if(id!==null) return;
+      id=e.pointerId; o.el.setPointerCapture(id); cancelAnimationFrame(o.anim);
+      const b=tas.getBoundingClientRect();
+      dx=e.clientX-b.left-o.x; dy=e.clientY-b.top-o.y; vx=vy=0; t=e.timeStamp;
+      o.el.classList.remove("range"); o.el.classList.add("prise"); o.el.style.zIndex=++dessus;
+      e.preventDefault();
+    });
+    o.el.addEventListener("pointermove",e=>{
+      if(e.pointerId!==id) return;
+      const b=tas.getBoundingClientRect(), nx=e.clientX-b.left-dx, ny=e.clientY-b.top-dy, dt=Math.max(8,e.timeStamp-t);
+      vx=(nx-o.x)/dt*16; vy=(ny-o.y)/dt*16; t=e.timeStamp;
+      o.x=nx; o.y=ny; borner(o); poser(o);
+    });
+    const lacher=e=>{
+      if(e.pointerId!==id) return;
+      id=null; o.el.classList.remove("prise");
+      if(e.timeStamp-t>90) return;               // posée doucement : elle reste là
+      (function glisse(){                         // lancée : elle glisse un peu
+        vx*=.9; vy*=.9; o.x+=vx; o.y+=vy; o.r+=vx*.012; borner(o); poser(o);
+        if(Math.abs(vx)+Math.abs(vy)>.4) o.anim=requestAnimationFrame(glisse);
+      })();
+    };
+    o.el.addEventListener("pointerup",lacher);
+    o.el.addEventListener("pointercancel",lacher);
+  });
+
+  document.getElementById("remuer").addEventListener("click",()=>{ objets.forEach(o=>o.el.classList.add("range")); eparpiller(); });
+
+  let largeur=0;
+  function installer(){ largeur=tas.clientWidth; objets.forEach(o=>{ o.el.classList.remove("range"); tailler(o); }); eparpiller(); }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(installer);
+  addEventListener("resize",()=>{
+    if(Math.abs(tas.clientWidth-largeur)>80) installer();
+    else objets.forEach(o=>{ borner(o); poser(o); });
+  });
 })();
 </script>
 </body>
