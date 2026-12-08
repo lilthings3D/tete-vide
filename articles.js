@@ -2,13 +2,13 @@ const ARTICLES = [
   {
     id: "prendre-du-recul",
     titre: "Prendre du recul",
-    sousTitre: "Comment garder le contrôle sur soi même",
+    sousTitre: "Comment garder le contrôle sur soi-même ?",
     cat: "Vivre",
     tweet: "Matrix pourrais m'aider à garder mon calme ?",
     minutes: 1,
-    brouillon: true,
+    brouillon: false,
     date: "2026-10-30",
-    corps: `<p>Quand je suis dans le moulin à vent de la vie, j’ai du mal a ralentir, à peser les choses et prendre du recul pour agir sainement. Quand je suis calme et posé, comme maintenant, je m’imagine que pendant une situation de « crise », il me suffirait de penser à la salle des télé dans matrix, de cette façon je visualiserait toutes mes réactions plausibles avant de choisir la « bonne », sauf que, évidemment, pendant la « crise » ça ne me vient même pas à l’esprit.</p>`
+    corps: `<p>Quand je suis dans le moulin à vent de la vie, j’ai dû à ralentir, à peser les choses et prendre du recul pour agir sainement. Quand je suis calme et posé, comme maintenant, je m’imagine que pendant une situation de « crise », il me suffirait de penser à la salle des télés dans Matrix, de cette façon, je visualiserais toutes mes réactions plausibles avant de choisir la « bonne », sauf que, évidemment, durant la « crise » ça ne me vient même pas à l’esprit. Si ça me venait à l’esprit, j’espère avoir la force de choisir la scène dans laquelle je suis calme et posé, plutôt que celle où je démarre au quart de tour. Peut-être que le simple fait d’arriver un jour à visualiser la salle des télés pourrait à elle seule arrivé à me calmer ? J’ai hâté la prochaine altercation pour pouvoir en apprendre davantage sur moi.</p>`
   },
   {
     id: "je-fais-les-choses-trop-vite",
