@@ -143,6 +143,23 @@
   .track.on{background:var(--ok);}
   .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25);}
   .track.on .knob{left:25px;}
+  /* ---------- pastilles ---------- */
+  #pills{max-width:720px;margin:0 auto;padding:4px 16px 130px;}
+  #pills textarea{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1.5px solid #e0cfb0;background:#fff;color:inherit;resize:vertical;border-radius:8px;}
+  .pill-add{display:flex;gap:8px;align-items:flex-start;margin-bottom:14px;}
+  .pill-add button,.pbar-save button{font:inherit;font-size:.9rem;border:none;border-radius:8px;padding:11px 16px;background:#B02020;color:#fff;cursor:pointer;white-space:nowrap;}
+  .prow{border:1px solid #e0cfb0;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+  .prow.changed{border-color:#B02020;}
+  .prow.gone{opacity:.45;}
+  .prow .ptxt{font-family:Georgia,serif;font-size:1.05rem;line-height:1.45;cursor:text;white-space:pre-wrap;}
+  .pacts{display:flex;gap:8px;margin-top:10px;align-items:center;}
+  .pacts button{font:inherit;font-size:.82rem;border:1px solid #d9c7a6;background:none;color:inherit;border-radius:20px;padding:6px 14px;cursor:pointer;}
+  .pacts button.pub{border-color:#3d7a4e;color:#3d7a4e;}
+  .pacts button.pub.on{background:#3d7a4e;color:#fff;}
+  .pacts .sp{flex:1;}
+  .pbar-save{position:fixed;left:0;right:0;bottom:0;background:#FDFCF8;border-top:1.5px solid #2e2218;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;align-items:center;font-size:.9rem;z-index:30;}
+  .pbar-save .undo{background:none;color:#5b4a39;text-decoration:underline;padding:6px;}
+  #pills [hidden],.pbar-save[hidden]{display:none!important;}
 </style>
 </head>
 <body>
@@ -201,6 +218,7 @@
   <div class="tabs">
     <button class="tab active" data-col="articles" id="tab-articles">Réflexions <span class="n" id="cnt-articles"></span></button>
     <button class="tab" data-col="histoires" id="tab-histoires">Histoires <span class="n" id="cnt-histoires"></span></button>
+    <button class="tab" data-col="pastilles" id="tab-pastilles">Pastilles <span class="n" id="cnt-pastilles"></span></button>
   </div>
 
   <div class="toolbar">
@@ -215,6 +233,19 @@
   </div>
 
   <div class="list" id="list"></div>
+
+  <div id="pills" hidden>
+    <div class="pill-add">
+      <textarea id="pill-new" rows="2" placeholder="Une nouvelle pastille…"></textarea>
+      <button id="pill-add-btn">Ajouter</button>
+    </div>
+    <div id="pill-list"></div>
+    <div class="pbar-save" id="pill-bar" hidden>
+      <button class="undo" id="pill-undo">Tout annuler</button>
+      <span id="pill-n"></span>
+      <button id="pill-save">Enregistrer</button>
+    </div>
+  </div>
 </div>
 
 <!-- ============ EDITOR ============ -->
@@ -288,7 +319,8 @@ const OWNER="lilthings3D", REPO="tete-vide", BRANCH="main";
 const VAULT_KEY="atelier-vault-v1";
 const COLLECTIONS={
   articles:{ path:"articles.js", varName:"ARTICLES", label:"réflexion", hasCat:true },
-  histoires:{ path:"histoires.js", varName:"HISTOIRES", label:"histoire", hasCat:false }
+  histoires:{ path:"histoires.js", varName:"HISTOIRES", label:"histoire", hasCat:false },
+  pastilles:{ path:"pastilles.js", varName:"PASTILLES", label:"pastille", hasCat:false }
 };
 let TOKEN=null;
 let CUR="articles";          // collection courante
@@ -477,7 +509,7 @@ async function bootApp(){
   show($("app"));
   $("list").innerHTML='<p class="empty">Chargement…</p>';
   try{
-    await Promise.all([loadCollection("articles"),loadCollection("histoires")]);
+    await Promise.all([loadCollection("articles"),loadCollection("histoires"),loadCollection("pastilles")]);
     renderCounts(); renderList();
   }catch(e){
     if(/^401/.test(e.message)){   // jeton révoqué ou expiré : on repart de zéro
@@ -489,6 +521,7 @@ async function bootApp(){
 function renderCounts(){
   $("cnt-articles").textContent="("+COLLECTIONS.articles.items.length+")";
   $("cnt-histoires").textContent="("+COLLECTIONS.histoires.items.length+")";
+  $("cnt-pastilles").textContent="("+pillView().filter(x=>!x.gone).length+")";
 }
 
 /* ---------- TABS ---------- */
@@ -508,6 +541,9 @@ document.querySelectorAll(".fchip").forEach(ch=>ch.addEventListener("click",()=>
 
 /* ---------- LISTE ---------- */
 function renderList(){
+  const isPills=CUR==="pastilles";
+  $("pills").hidden=!isPills; $("list").hidden=isPills; $("btn-new").hidden=isPills;
+  if(isPills){ renderPills(); return; }
   const c=COLLECTIONS[CUR], q=$("search").value.trim().toLowerCase();
   // compteurs des filtres (sur toute la collection)
   $("fc-all").textContent=c.items.length;
@@ -539,6 +575,103 @@ function renderList(){
   });
 }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------- PASTILLES ----------
+   Les changements (publier, corriger, ajouter, supprimer) s'accumulent ici puis partent
+   en UN SEUL commit : GitHub limite le nombre de mises en ligne par heure.
+   Ils sont gardés sur le téléphone tant qu'ils ne sont pas enregistrés. */
+const PEND_KEY="atelier-pastilles-pending";
+let PEND={set:{},add:[],del:[]};
+try{ PEND=Object.assign(PEND,JSON.parse(localStorage.getItem(PEND_KEY)||"{}")); }catch(e){}
+let PILL_EDIT=null, PILL_SAVING=false;
+const today=()=>new Date().toISOString().slice(0,10);
+function keepPend(){ try{ localStorage.setItem(PEND_KEY,JSON.stringify(PEND)); }catch(e){} }
+function pendCount(){ return Object.keys(PEND.set).length+PEND.add.length+PEND.del.length; }
+function pillView(){
+  const base=(COLLECTIONS.pastilles.items||[]);
+  const added=PEND.add.filter(a=>!base.some(b=>b.id===a.id)).map(a=>({...a,isNew:true}));
+  return [...added,...base.map(o=>({...o,...(PEND.set[o.id]||{}),changed:!!PEND.set[o.id],gone:PEND.del.includes(o.id)}))];
+}
+function pillPatch(id,patch){
+  const a=PEND.add.find(x=>x.id===id);
+  if(a) Object.assign(a,patch);
+  else{
+    const o=COLLECTIONS.pastilles.items.find(x=>x.id===id); if(!o) return;
+    const next={...(PEND.set[id]||{}),...patch};
+    Object.keys(next).forEach(k=>{ if(next[k]===o[k]) delete next[k]; });
+    if(!("brouillon" in next)) delete next.date;
+    if(Object.keys(next).length) PEND.set[id]=next; else delete PEND.set[id];
+  }
+  keepPend();
+}
+function renderPills(){
+  const all=pillView(), q=$("search").value.trim().toLowerCase();
+  $("fc-all").textContent=all.length;
+  $("fc-live").textContent=all.filter(x=>!x.brouillon).length;
+  $("fc-draft").textContent=all.filter(x=>x.brouillon).length;
+  let items=all.filter(it=>!q||it.texte.toLowerCase().includes(q));
+  /* une pastille qu'on vient de cocher reste affichée jusqu'à l'enregistrement */
+  if(FILTER==="live") items=items.filter(it=>!it.brouillon||it.changed);
+  else if(FILTER==="draft") items=items.filter(it=>it.brouillon||it.changed||it.isNew);
+  const box=$("pill-list"); box.innerHTML=items.length?"":'<p class="empty">Rien ici.</p>';
+  items.forEach(it=>{
+    const el=document.createElement("div");
+    el.className="prow"+(it.changed||it.isNew?" changed":"")+(it.gone?" gone":"");
+    if(PILL_EDIT===it.id){
+      el.innerHTML=`<textarea rows="3">${esc(it.texte)}</textarea><div class="pacts"><button data-a="ok">OK</button><button data-a="cancel">Annuler</button></div>`;
+    }else{
+      el.innerHTML=`<div class="ptxt" data-a="edit">${esc(it.texte)}</div><div class="pacts">
+        <button class="pub ${it.brouillon?"":"on"}" data-a="pub">${it.brouillon?"Publier":"✓ Publiée"}</button>
+        <button data-a="edit">Corriger</button><span class="sp"></span>
+        <button data-a="del">${it.gone?"Garder":"Supprimer"}</button></div>`;
+    }
+    el.addEventListener("click",e=>{
+      const a=e.target.closest("[data-a]")?.dataset.a; if(!a||PILL_SAVING) return;
+      if(a==="pub") pillPatch(it.id,{brouillon:!it.brouillon,date:today()});
+      else if(a==="edit") PILL_EDIT=it.id;
+      else if(a==="cancel") PILL_EDIT=null;
+      else if(a==="ok"){ const t=el.querySelector("textarea").value.trim(); if(t) pillPatch(it.id,{texte:t}); PILL_EDIT=null; }
+      else if(a==="del"){
+        if(it.isNew) PEND.add=PEND.add.filter(x=>x.id!==it.id);
+        else if(it.gone) PEND.del=PEND.del.filter(x=>x!==it.id);
+        else PEND.del.push(it.id);
+        keepPend();
+      }
+      renderCounts(); renderPills();
+    });
+    box.appendChild(el);
+  });
+  const n=pendCount();
+  $("pill-bar").hidden=!n;
+  $("pill-n").textContent=n+" changement"+(n>1?"s":"");
+}
+$("pill-add-btn").addEventListener("click",()=>{
+  const t=$("pill-new").value.trim(); if(!t) return;
+  PEND.add.unshift({id:"p-"+Date.now().toString(36),texte:t,brouillon:true,date:today()});
+  $("pill-new").value=""; keepPend(); renderCounts(); renderPills();
+});
+$("pill-undo").addEventListener("click",()=>{
+  if(!confirm("Annuler tous les changements non enregistrés ?")) return;
+  PEND={set:{},add:[],del:[]}; PILL_EDIT=null; keepPend(); renderCounts(); renderPills();
+});
+$("pill-save").addEventListener("click",async()=>{
+  if(PILL_SAVING) return;
+  const c=COLLECTIONS.pastilles, btn=$("pill-save");
+  PILL_SAVING=true; btn.disabled=true; btn.innerHTML='<span class="spin"></span>Enregistrement…';
+  const apply=()=>{ c.items=pillView().filter(x=>!x.gone).map(({changed,gone,isNew,...o})=>o); };
+  try{
+    await loadCollection("pastilles");              // toujours repartir de la dernière version
+    apply();
+    await commitCollection("pastilles",`Atelier: pastilles (${pendCount()} changement(s))`);
+    PEND={set:{},add:[],del:[]}; keepPend();
+    toast("Enregistré ✓ · en ligne dans ~1-2 min");
+  }catch(e){
+    toast("Échec : "+e.message+" — rien n'est perdu, réessaie.",3500);
+    try{ await loadCollection("pastilles"); }catch(_){}
+  }finally{
+    PILL_SAVING=false; btn.disabled=false; btn.textContent="Enregistrer"; renderCounts(); renderPills();
+  }
+});
 
 /* ---------- EDITEUR ---------- */
 function openEditor(item){
