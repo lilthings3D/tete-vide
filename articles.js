@@ -909,21 +909,24 @@ const ARTICLES = [
   },
   {
     id: "changer-idoles",
-    titre: "Il faut peut-être changer d'idoles",
-    sousTitre: "Sur le prix qu'on a appris à admirer",
+    titre: "Il faut peut-être changer d'idoles ?",
+    sousTitre: "",
     cat: "Vivre",
     tweet: "Pourquoi les gens qui nous inspirent ont-ils si souvent une vie horrible, pleine de sacrifices pour graver leur nom dans l'histoire ? Et si on s'était trompé d'idoles ?",
-    minutes: 4,
-    corps: `<p>Pourquoi les gens qui nous inspirent sont si souvent des écorchés, des fous, des types à la vie pénible voire horrible, pleins de sacrifices pour graver leur nom dans l'histoire ? À force, je me demande s'il faudrait pas changer d'idoles.</p>
+    minutes: 3,
+    corps: `<p>- Tesla : maniaque du chiffre 3, il est mort ruiné et seul dans une chambre d’hôtel, avec des pigeons pour seuls amis.</p>
 
-<p>On nous a appris à admirer une certaine forme de grandeur : l'artiste maudit, le génie torturé, le bâtisseur qui sacrifie tout — sa santé, ses proches, sa paix — sur l'autel de l'œuvre ou de la postérité. Et sans s'en rendre compte, on en tire une équation toxique : pour valoir quelque chose, il faudrait souffrir. La douleur deviendrait le prix d'entrée de l'admiration.</p>
+<p>- Mozart : criblé de dettes, il est mort à 35 ans et a été enterré dans une fosse commune.</p>
 
-<p>Y a un biais qui nourrit ça : on retient seulement ceux qui ont laissé une trace. Les gens équilibrés, qui ont vécu une vie bonne et discrète sans graver leur nom nulle part, on les oublie — pas parce qu'ils ont raté, mais parce qu'ils cherchaient pas la trace. L'histoire est écrite par les obsédés de l'histoire. Et nous, on en conclut à tort que l'obsession serait la voie.</p>
+<p>- Semmelweis : on s’est moqué de lui parce qu’il voulait que les médecins se lavent les mains. Il a été interné, tabassé, et il est mort d’une plaie infectée.</p>
 
-<p>Or rien ne prouve que la souffrance soit la cause de la grandeur. Elle l'accompagne parfois, mais elle en est pas le moteur. Glorifier l'idole torturée, c'est risquer de confondre la cicatrice avec le talent, et de croire qu'il faut se blesser pour créer. C'est une erreur. Et une erreur dangereuse quand on en fait un modèle à suivre.</p>
+<p>- Turing : il a sauvé des milliers de vies en cassant Enigma, puis a été castré chimiquement pour homosexualité. Il est mort au cyanure à 41 ans.</p>
 
-<p>Changer d'idoles, alors, ce serait choisir d'admirer autre chose : plus ceux qui ont tout sacrifié pour un nom, mais ceux qui ont réussi à vivre bien. Des modèles de joie tenable plutôt que de gloire douloureuse. C'est moins spectaculaire, ça fait pas de légende. Mais c'est peut-être exactement ce dont on a besoin pour avancer sans se détruire en croyant s'élever.</p>`,
-    brouillon: true
+<p>- Edgar Allan Poe : on l’a retrouvé délirant dans la rue, dans les vêtements d’un autre, et il est mort sans qu’on sache pourquoi.</p>
+
+<p>- **Einstein** : sa première fille a disparu de l’histoire et il n’a plus jamais revu son fils, interné.<br>- **Kafka** : inconnu de son vivant, il est mort de tuberculose à 40 ans en demandant qu’on brûle tout ce qu’il avait écrit.<br>- **Galilée** : forcé de renier ses travaux, il a fini sa vie aveugle et assigné à résidence.<br>- Schubert : fauché toute sa vie, il est mort de maladie à 31 ans sans avoir jamais entendu jouer sa grande symphonie.<br>- Oscar Wilde : deux ans de travaux forcés pour homosexualité, puis mort ruiné à 46 ans dans un hôtel miteux de Paris.<br>- Nietzsche : il s’effondre à Turin à 44 ans et passe ses onze dernières années hors d'état, pendant que sa sœur trafique ses écrits au profit des antisémites.<br>- Camille Claudel : sa propre famille la fait interner, elle y reste 30 ans et meurt à l’asile.<br>- Modigliani : il meurt à 35 ans dans la misère, et le lendemain sa compagne, enceinte de huit mois, se jette par la fenêtre.<br>- Rembrandt : ruiné, il voit ses biens vendus aux enchères et survit à sa femme et à presque tous ses enfants.<br>- Rosalind Franklin : sa photo de l’ADN est utilisée sans qu’elle le sache, elle meurt d’un cancer à 37 ans et le Nobel va aux autres.<br>- Boltzmann : ses idées sont rejetées par ses pairs et il se pend pendant des vacances en famille, peu avant qu’on lui donne raison.<br>- Schumann : il se jette dans le Rhin, est repêché et finit ses jours dans un asile.<br>- Dostoïevski : on le met devant un peloton d’exécution, il est gracié à la dernière seconde, puis envoyé quatre ans au bagne en Sibérie.<br>- Lovecraft : ses deux parents meurent internés, et lui meurt pauvre et inconnu à 46 ans.<br>- Billie Holiday : elle meurt à 44 ans sur un lit d’hôpital où la police l’a mise en état d’arrestation, avec quelques centimes sur son compte.<br>- Toulouse-Lautrec : ses os trop fragiles l’empêchent de grandir, l’alcool le ronge et il meurt à 36 ans.<br>- Ada Lovelace : criblée de dettes de jeu, elle meurt d’un cancer à 36 ans, au même âge que son père, Byron.<br>- Hemingway : abîmé par les électrochocs, il ne peut plus écrire et se tue avec son fusil.</p>`,
+    brouillon: true,
+    date: "2026-12-09"
   },
   {
     id: "bon-sens-bonne-direction",
