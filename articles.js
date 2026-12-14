@@ -166,16 +166,13 @@ const ARTICLES = [
   {
     id: "cerveau-banalise-dose",
     titre: "Tout est devenu fade",
-    sousTitre: "Sur une tolérance à l'émerveillement qui ne cesse de monter",
+    sousTitre: "Mon palet est anesthésié ou la vie n'a plus de sel ?",
     cat: "Monde moderne",
-    tweet: "À force de voir des trucs incroyables toute la journée, plus rien ne me fait d'effet. Un drogué qui court après une dose qui ne vient plus.",
+    tweet: "",
     minutes: 1,
     brouillon: true,
-    corps: `<p>Un constat qui ne me lâche pas : <em>mon cerveau a tout banalisé. Vu que je vois toute la journée des trucs incroyables sur les réseaux, tout est fade. Je suis un héroïnomane qui cherche une nouvelle dose en permanence, et plus rien ne me satisfait.</em></p>
-
-<p>C'est le piège de l'abondance. Des exploits, des paysages de rêve, des vies hors norme défilent par milliers sous mon pouce. À ce régime, le réel ne peut plus rivaliser. Un vrai coucher de soleil paraît presque décevant à côté des mille que j'ai vus en story. On a relevé la barre de l'émerveillement si haut que la vie, la vraie, passe en dessous.</p>
-
-<p>Et comme un drogué, j'en veux toujours plus fort. La tolérance monte, la dose ne suffit plus, je scrolle pour retrouver un frisson qui s'éloigne à chaque fois. Le plus triste, ce n'est pas de ne plus être émerveillé. C'est de sentir que l'organe qui servait à ça est en train de s'éteindre.</p>`
+    corps: `<p>Plus rien ne me fait vibrer. Plus rien n’a de profondeur. Plus rien ne résonne en moi. Je ne suis pas en dépression pour autant, je ne suis pas abattu ou blasé, je cherche une réponse. Comme un ancien heroinomane</p>`,
+    date: "2026-12-14"
   },
   {
     id: "vie-davant-me-manque",
