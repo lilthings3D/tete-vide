@@ -171,7 +171,7 @@ const ARTICLES = [
     tweet: "",
     minutes: 1,
     brouillon: true,
-    corps: `<p>Plus rien ne me fait vibrer. Plus rien n’a de profondeur. Plus rien ne résonne en moi. Je ne suis pas en dépression pour autant, je ne suis pas abattu ou blasé, je cherche une réponse. Comme un ancien heroinomane</p>`,
+    corps: `<p>Plus rien ne me fait vibrer. Plus rien n’a de profondeur. Plus rien ne résonne en moi. Je ne suis pas en dépression pour autant, je ne suis pas abattu ou blasé, je cherche une réponse. Comme un ancien héroïnoman, j’ai le sentiment d’avoir casser ma boîte à plaisir. Alors peut être que je vois trop d'événements et de personnalité remarquable sur internet, peut-être que ça a mis mes attentes beaucoup trop haut. N’empêche que je ne sais plus vers quoi me tourner pour trouver du plaisir et/ou de la profondeur. Tout m’ennuie. Je ne crois plus en rien. J’ai vaguement l’espoir qu’on vienne me sauver, je crois que j’ai besoin d’un guide.</p>`,
     date: "2026-12-14"
   },
   {
