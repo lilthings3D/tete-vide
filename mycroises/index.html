@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MyCroisés — mots croisés en français</title>
+    <meta name="description" content="Mots croisés en français, gratuits et sans compte : un puzzle par jour, 1000 grilles, des parcours pour apprendre (biologie, histoire, astronomie, anglais) et tes propres grilles à partager." />
+    <meta name="theme-color" content="#5C35A0" />
+
+    <!-- Installation sur l'écran d'accueil -->
+    <link rel="manifest" href="/mycroises/manifest.json" />
+    <link rel="icon" type="image/png" href="/mycroises/favicon.ico" />
+    <link rel="apple-touch-icon" href="/mycroises/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MyCroisés" />
+
+    <!-- Aperçu quand le lien est partagé (WhatsApp, Messenger, réseaux sociaux) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MyCroisés" />
+    <meta property="og:title" content="MyCroisés — relève le défi !" />
+    <meta property="og:description" content="Des mots croisés en français à jouer dans ton navigateur : puzzle du jour, 1000 grilles et parcours pour apprendre en jouant." />
+    <meta property="og:image" content="https://tete-vide.fr/mycroises/og-image.png" />
+    <meta property="og:url" content="https://tete-vide.fr/mycroises/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; background: #5C35A0; }
+      #root { display: flex; height: 100%; flex: 1; }
+      /* Sur grand écran : l'app garde un format téléphone centré */
+      @media (min-width: 700px) {
+        body { background: linear-gradient(160deg, #3D2170, #5C35A0); }
+        #root { max-width: 480px; margin: 0 auto; box-shadow: 0 0 60px rgba(0,0,0,.35); background: #F4F1FB; }
+      }
+    </style>
+  <meta name="theme-color" content="#5C35A0">
+<meta name="description" content="Mots croisés en français : un puzzle par jour, 1000 grilles, des parcours pour apprendre et tes propres grilles à partager.">
+<link rel="icon" href="/mycroises/favicon.ico" /></head>
+
+  <body>
+    <noscript>
+      MyCroisés a besoin de JavaScript pour fonctionner. Active-le dans ton navigateur.
+    </noscript>
+    <div id="root"></div>
+  <script src="/mycroises/expo/static/js/web/index-e57777b38ae52f9c769f4bf8d2303c9e.js" defer></script>
+</body>
+</html>

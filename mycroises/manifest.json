@@ -1,0 +1,18 @@
+{
+  "name": "MyCroisés — mots croisés en français",
+  "short_name": "MyCroisés",
+  "description": "Un puzzle par jour, 1000 grilles, des parcours pour apprendre et tes propres grilles à partager.",
+  "lang": "fr",
+  "start_url": "/mycroises/",
+  "scope": "/mycroises/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5C35A0",
+  "theme_color": "#5C35A0",
+  "categories": ["games", "education", "entertainment"],
+  "icons": [
+    { "src": "/mycroises/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/mycroises/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/mycroises/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
