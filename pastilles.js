@@ -1,5 +1,11 @@
 const PASTILLES = [
   {
+    id: "p-mxode0uz",
+    texte: "Impassible je regarde se briser une à une toutes les certitudes que j’avais sur moi et sur le monde",
+    brouillon: true,
+    date: "2026-12-15"
+  },
+  {
     id: "p002",
     texte: "Il m’arrive d’espérer être en prison pour lire et écrire autant que je veux. Est-ce que ce n’est pas le monde extérieur, la prison, avec toutes ces stimulations ?",
     brouillon: false,
