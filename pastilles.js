@@ -2,7 +2,7 @@ const PASTILLES = [
   {
     id: "p-mxode0uz",
     texte: "Impassible je regarde se briser une à une toutes les certitudes que j’avais sur moi et sur le monde",
-    brouillon: true,
+    brouillon: false,
     date: "2026-12-15"
   },
   {
