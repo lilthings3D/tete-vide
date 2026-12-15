@@ -1,5 +1,11 @@
 const PASTILLES = [
   {
+    id: "p-mxodewxq",
+    texte: "On a une idole qu'on jalouse secrètement, puis on cherche des défauts pour minimiser sa singularité afin de redorer notre estime de nous-mêmes.",
+    brouillon: false,
+    date: "2026-12-15"
+  },
+  {
     id: "p-mxode0uz",
     texte: "Impassible je regarde se briser une à une toutes les certitudes que j’avais sur moi et sur le monde",
     brouillon: false,
