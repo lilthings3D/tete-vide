@@ -1,5 +1,16 @@
 const ARTICLES = [
   {
+    id: "c-est-quoi-etre-ami",
+    titre: "C'est quoi être ami ?",
+    sousTitre: "",
+    cat: "Vivre",
+    tweet: "",
+    minutes: 1,
+    brouillon: true,
+    date: "2026-12-16",
+    corps: `<p>Je suis parano sur mes amitiés avec les gens</p>`
+  },
+  {
     id: "prendre-du-recul",
     titre: "Prendre du recul",
     sousTitre: "Comment garder le contrôle sur soi-même ?",
