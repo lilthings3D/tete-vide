@@ -281,10 +281,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="chips" id="chips"></div>
   </section>
 
-  <section aria-label="Sauvegarde">
-    <div class="sec"><h2>Ta sauvegarde</h2></div>
-    <p class="lead">Ton journal vit dans ce navigateur, sur cet appareil. Rien n'est envoyé ailleurs. Télécharge une sauvegarde pour ne rien perdre ou passer sur un autre appareil.</p>
-    <div class="row"><button id="exp">Télécharger la sauvegarde</button><button id="imp">Restaurer une sauvegarde</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
+  <section aria-label="Fiche de héros" id="fiche">
+    <div class="sec"><h2>Ta fiche de héros</h2></div>
+    <p class="lead">Ta fiche est gardée dans ce navigateur, sur cet appareil. Pour la retrouver ailleurs, envoie-toi ton <b>lien de héros</b> (par SMS, dans tes notes…) et ouvre-le sur l'autre appareil. Pense à en refaire un de temps en temps : c'est une photo de ta fiche à l'instant où tu le copies.</p>
+    <div class="row"><button class="main" id="shareL">Envoyer mon lien de héros</button><button id="copyL">Copier le lien</button><button id="copyC">Copier mon code</button></div>
+    <p class="note" id="codeMsg" role="status"></p>
+    <textarea id="codeOut" readonly hidden aria-label="Ton code de héros" style="min-height:80px;margin-top:8px;font-size:13px"></textarea>
+    <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--ink-soft);font-size:.95rem">J'ai un code ou un lien de héros</summary>
+      <textarea id="codeIn" aria-label="Colle ton code ou ton lien de héros" placeholder="Colle ici ton code (TV1.…) ou ton lien de héros" style="min-height:80px;margin-top:10px;font-size:14px"></textarea>
+      <div class="row"><button id="loadC">Charger cette fiche</button></div>
+    </details>
+    <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--ink-soft);font-size:.95rem">Sauvegarde en fichier</summary>
+      <div class="row"><button id="exp">Télécharger la sauvegarde</button><button id="imp">Restaurer une sauvegarde</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
+    </details>
+    <div id="askLoad" hidden style="margin-top:14px;background:var(--paper);border:1px solid var(--orange-deep);padding:14px 16px">
+      <b style="font-family:'Newsreader',Georgia,serif;font-size:1.1rem" id="askT"></b>
+      <p class="note" style="margin-top:4px">Ta fiche actuelle sur cet appareil sera remplacée (tu pourras annuler juste après).</p>
+      <div class="row"><button class="main" id="askOk">Charger cette fiche</button><button id="askNo">Garder ma fiche actuelle</button></div>
+    </div>
   </section>
 
   <section class="about">
@@ -546,7 +560,7 @@ $("#tU").addEventListener("click",()=>{const f=undoFn;undoFn=null;$("#toast").cl
 /* stockage local */
 const LK="tv-quetes-v1";
 function load(){try{const d=JSON.parse(localStorage.getItem(LK)||"null");if(d){quests=Array.isArray(d.q)?d.q:[];hero=Object.assign({xp:0,sk:{},or:0,shop:[]},d.h||{});chat=Array.isArray(d.c)?d.c:[]}}catch(e){}}
-function saveAll(){chat=chat.slice(-40);try{localStorage.setItem(LK,JSON.stringify({q:quests,h:hero,c:chat}))}catch(e){}}
+function saveAll(){chat=chat.slice(-40);try{localStorage.setItem(LK,JSON.stringify({q:quests,h:hero,c:chat}))}catch(e){}queueCode()}
 $("#exp").addEventListener("click",()=>{const b=new Blob([JSON.stringify({app:"journal-de-quetes",v:1,date:new Date().toISOString(),q:quests,h:hero,c:chat},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="journal-de-quetes-"+iso(new Date())+".json";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
 $("#imp").addEventListener("click",()=>$("#impF").click());
 $("#impF").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.q))throw 0;const old={q:quests,h:hero,c:chat};quests=d.q;hero=Object.assign({xp:0,sk:{},or:0,shop:[]},d.h||{});chat=Array.isArray(d.c)?d.c:[];saveAll();renderChat();render();toast("Sauvegarde restaurée",()=>{quests=old.q;hero=old.h;chat=old.c;saveAll();renderChat();render()})}catch(x){toast("Fichier illisible",null)}});
@@ -658,8 +672,41 @@ if(SR){rec=new SR();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=true
  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")m.style.display="none"};
  m.addEventListener("click",()=>{if(listening){rec.stop();return}base=$("#inp").value.trim();try{rec.start()}catch(x){}})}
 
+/* code et lien de héros */
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const unb64=t=>{t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function encFiche(){const done=quests.filter(q=>q.etat==="done").sort((a,b)=>b.fini-a.fini).slice(0,30);
+ const obj={v:1,q:quests.filter(q=>q.etat==="active").concat(done),h:hero};const bytes=new TextEncoder().encode(JSON.stringify(obj));
+ if(window.CompressionStream){try{const st=new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));return"TV1."+b64(new Uint8Array(await new Response(st).arrayBuffer()))}catch(e){}}
+ return"TV0."+b64(bytes)}
+async function decFiche(raw){let t=String(raw||"").trim();const m=/#heros=([^\s&]+)/.exec(t);if(m)t=decodeURIComponent(m[1]);t=t.replace(/\s+/g,"");
+ const k=t.slice(0,4),body=t.slice(4);let bytes=unb64(body);
+ if(k==="TV1."){const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));bytes=new Uint8Array(await new Response(st).arrayBuffer())}else if(k!=="TV0.")throw new Error("code");
+ const d=JSON.parse(new TextDecoder().decode(bytes));if(!Array.isArray(d.q)||!d.h)throw new Error("code");return d}
+let heroCode="",codeT=0;
+function queueCode(){clearTimeout(codeT);codeT=setTimeout(async()=>{try{heroCode=await encFiche()}catch(e){}},300)}
+const heroLink=()=>location.origin+location.pathname+"#heros="+heroCode;
+function codeMsg(t){$("#codeMsg").textContent=t}
+function copyTxt(t,ok){const show=()=>{const o=$("#codeOut");o.hidden=false;o.value=t;o.focus();o.select();codeMsg("Sélectionne et copie le texte ci-dessous.")};
+ if(!heroCode){codeMsg("Une seconde, je prépare ton code…");queueCode();return}
+ try{navigator.clipboard.writeText(t).then(()=>{codeMsg(ok);$("#codeOut").hidden=true},show)}catch(e){show()}}
+$("#copyL").addEventListener("click",()=>copyTxt(heroLink(),"Lien copié. Ouvre-le sur ton autre appareil pour y charger ta fiche."));
+$("#copyC").addEventListener("click",()=>copyTxt(heroCode,"Code copié. Colle-le dans « J'ai un code » sur ton autre appareil."));
+$("#shareL").addEventListener("click",()=>{if(!heroCode){codeMsg("Une seconde, je prépare ton lien…");queueCode();return}
+ const l=heroLink();if(navigator.share){navigator.share({title:"Ma fiche de héros",text:"Mon journal de quêtes (niveau "+lvlOf(hero.xp)+")",url:l}).catch(()=>{})}else copyTxt(l,"Lien copié. Envoie-le-toi et ouvre-le sur ton autre appareil.")});
+let pendingFiche=null;
+function askFiche(d){pendingFiche=d;const n=d.q.filter(q=>q.etat==="active").length;$("#askT").textContent="Charger la fiche de niveau "+lvlOf(d.h.xp||0)+" ("+n+" quête"+(n>1?"s":"")+" en cours, "+(d.h.or||0)+" or) ?";$("#askLoad").hidden=false;$("#fiche").scrollIntoView({behavior:"smooth",block:"start"})}
+function applyFiche(d){const old={q:quests,h:hero};quests=d.q;hero=Object.assign({xp:0,sk:{},or:0,shop:[]},d.h);saveAll();render();$("#askLoad").hidden=true;pendingFiche=null;
+ pop("Fiche chargée","Niveau "+lvlOf(hero.xp),"Bon retour, voyageur.","lvl");toast("Fiche chargée",()=>{quests=old.q;hero=old.h;saveAll();render()})}
+$("#askOk").addEventListener("click",()=>{unlock();if(pendingFiche)applyFiche(pendingFiche)});
+$("#askNo").addEventListener("click",()=>{$("#askLoad").hidden=true;pendingFiche=null});
+async function offerFiche(raw){try{const d=await decFiche(raw);const empty=!quests.length&&!(hero.xp||0)&&!(hero.shop||[]).length;if(empty)applyFiche(d);else askFiche(d)}catch(e){codeMsg("Ce code ne marche pas. Vérifie qu'il est complet (il commence par TV1. ou TV0.).");$("#fiche").scrollIntoView({block:"start"})}}
+$("#loadC").addEventListener("click",()=>{const t=$("#codeIn").value;if(!t.trim())return;offerFiche(t).then(()=>{$("#codeIn").value=""})});
+function checkHash(){if(/^#heros=/.test(location.hash)){const h=location.hash;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}offerFiche(h)}}
+window.addEventListener("hashchange",checkHash);
+
 /* démarrage */
-load();renderChat();render();
+load();renderChat();render();queueCode();checkHash();
 setInterval(()=>{if(!editing)render()},60000);
 }
 </script>
