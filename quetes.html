@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal de quêtes : ta vie en RPG façon Skyrim, gratuit | Tête vide</title>
+<meta name="description" content="Transforme tes tâches et tes messages en quêtes de RPG médiéval-fantastique façon Skyrim. Colle un SMS, le maître du jeu en tire une quête avec date, lieu et objectifs. XP, niveaux, compétences, or et récompenses. Gratuit, sans compte, en français.">
+<link rel="canonical" href="https://tete-vide.fr/quetes.html">
+<meta name="theme-color" content="#16120e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tête vide">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://tete-vide.fr/quetes.html">
+<meta property="og:title" content="Journal de quêtes : ta vie en RPG façon Skyrim">
+<meta property="og:description" content="Colle un message, le maître du jeu en fait une quête. XP, niveaux, compétences et récompenses pour la vraie vie. Gratuit, sans compte.">
+<meta property="og:image" content="https://tete-vide.fr/quetes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Journal de quêtes : ta vie en RPG façon Skyrim">
+<meta name="twitter:description" content="Colle un message, le maître du jeu en fait une quête. XP, niveaux, compétences et récompenses pour la vraie vie.">
+<meta name="twitter:image" content="https://tete-vide.fr/quetes.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Journal de quêtes","url":"https://tete-vide.fr/quetes.html","applicationCategory":"LifestyleApplication","genre":"RPG, gamification, to-do list","operatingSystem":"Navigateur web","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Une to-do list façon RPG médiéval-fantastique : tes tâches et tes messages deviennent des quêtes avec objectifs, échéances, XP, niveaux, compétences et récompenses.","author":{"@type":"Person","name":"A.B."},"isPartOf":{"@type":"WebSite","name":"Tête vide","url":"https://tete-vide.fr/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Comment transformer sa vie en RPG ?","acceptedAnswer":{"@type":"Answer","text":"Chaque chose à faire devient une quête avec des objectifs et une récompense en XP. Le Journal de quêtes le fait pour toi : tu colles un message ou tu écris ce que tu dois faire, et le maître du jeu crée la quête, avec la date, le lieu et qui te l'a donnée."}},
+{"@type":"Question","name":"Le Journal de quêtes est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Pas de compte, pas de pub, pas d'abonnement. Tout est enregistré dans ton navigateur, sur ton appareil."}},
+{"@type":"Question","name":"Où sont enregistrées mes quêtes ?","acceptedAnswer":{"@type":"Answer","text":"Uniquement dans ton navigateur. Rien n'est envoyé à un serveur. Tu peux télécharger une sauvegarde pour la garder ou la passer sur un autre appareil."}},
+{"@type":"Question","name":"C'est quoi la différence avec Habitica ?","acceptedAnswer":{"@type":"Answer","text":"Le Journal de quêtes est en français, sans compte, et tourné vers les messages qu'on reçoit : tu colles un SMS et il devient une quête. L'ambiance est celle d'un RPG médiéval-fantastique à la Skyrim plutôt que du pixel art."}}
+]}
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TRQZWVGP');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e6d7b8;--card:#efe3c8;--field:#f6eedb;--ink:#2a1f14;--mute:#6b5a44;--line:#b9a37c;--red:#8e1f1a;--gold:#8a6a1f;--me:#dfcfac;--track:#dccaa4}
+@media(prefers-color-scheme:dark){:root{--bg:#16120e;--card:#221c16;--field:#191510;--ink:#ece2cc;--mute:#a8997f;--line:#4a3d2e;--red:#d9554a;--gold:#d4b066;--me:#2e261d;--track:#0e0b08}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+a{color:var(--red)}
+button{font:600 15px Cinzel,Georgia,serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button.main{background:var(--red);color:#f6ecd6;border-color:var(--red)}
+button:disabled{opacity:.5}
+input,select,textarea{font:16px/1.4 Alegreya,Georgia,serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-height:44px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TRQZWVGP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:760px;margin:0 auto;font:600 14px Cinzel,serif}
+.top a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header{padding:6px 0 10px;text-align:center}
+header h1{font-size:clamp(30px,8vw,46px)}
+header p{margin:6px 0 0;color:var(--mute);font-style:italic}
+.hero{display:flex;align-items:center;gap:12px;margin-top:14px}
+.lvl{font:700 15px Cinzel,serif;white-space:nowrap}
+.bar{flex:1;height:8px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--track)}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .6s}
+.xpt{font-size:14px;color:var(--mute);white-space:nowrap}
+.purse{margin-top:6px;font:600 14px Cinzel,serif;color:var(--gold)}
+#track{margin:14px 0 0;border:1px solid var(--line);border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:4px;display:none;text-align:start}
+#track small{color:var(--mute);font:600 13px Cinzel,serif}
+#track b{display:block;font-family:Cinzel,serif;font-size:17px}
+</style>
+<nav class="top" aria-label="Tête vide"><a href="/">← Tête vide</a><a href="/jeux.html">Tous les jeux</a></nav>
+<header class="wrap">
+  <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M32 4 50 14v18c0 13-8 22-18 28C22 54 14 45 14 32V14Z"/><path d="M22 26c4-6 16-6 20 0M24 34l8 10 8-10M32 18v26"/></g></svg>
+  <h1>Journal de quêtes</h1>
+  <p>Ta vie en RPG façon Skyrim. Colle un message, le maître du jeu en fait une quête.</p>
+  <div class="hero"><span class="lvl" id="lvl">Niveau 1</span><div class="bar"><i id="xpbar"></i></div><span class="xpt" id="xpt">0 / 100 XP</span></div>
+  <div class="purse"><span id="gold">0</span> pièces d'or · <span id="nDone">0</span> quêtes accomplies</div>
+  <div id="track"><small>Quête suivie</small><b id="trT"></b><span id="trO"></span></div>
+</header>
+
+<style>
+.mj{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.mj h2{font-size:22px}
+#log{display:flex;flex-direction:column;gap:10px;margin:12px 0;max-height:360px;overflow-y:auto}
+.msg{padding:10px 12px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--me);max-width:88%}
+.msg.gm{border-left:3px solid var(--gold);font-style:italic;padding-left:12px}
+.msg.gm b{font:600 13px Cinzel,serif;font-style:normal;color:var(--gold);display:block}
+#inp{min-height:96px;resize:vertical}
+.mj .main{flex:1 1 160px}
+#mic{display:none}#mic.on{background:var(--red);color:#f6ecd6}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="wrap mj" aria-label="Maître du jeu">
+  <div class="sec"><h2>Le Maître du Jeu</h2><button id="clr" style="min-height:36px;font-size:13px">Effacer la conversation</button></div>
+  <div class="rule"></div>
+  <div id="log"></div>
+  <textarea id="inp" aria-label="Message au maître du jeu" placeholder="Colle un message reçu, ou écris : « demain 9h appeler le garage », « j'ai acheté le dessert »…"></textarea>
+  <div class="row">
+    <button class="main" id="send">Parler au MJ</button>
+    <button id="mic" aria-pressed="false">🎙 Dicter</button>
+    <button id="ask">Une quête, MJ !</button>
+    <button id="ex">Exemple</button>
+  </div>
+  <p class="note">Le MJ repère les dates, heures, lieux, qui te demande quoi et ce qu'il y a à faire. Il peut se tromper : corrige avec « Modifier ».</p>
+</section>
+
+<style>
+.jr{margin:28px auto 0}
+.tabs{display:flex;gap:6px;margin:10px 0 14px}
+.tabs button{flex:1}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}
+.q.tr{border-left:4px solid var(--red)}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.q h3{font-size:19px}
+.tag{font:600 12px Cinzel,serif;color:var(--red)}
+.meta{color:var(--mute);font-size:15px;margin:4px 0}
+.meta .late{color:var(--red);font-weight:600}
+.meta .soon{color:var(--gold);font-weight:600}
+.rec{font-style:italic;margin:6px 0}
+.q ul{list-style:none;padding:0;margin:8px 0}
+.q li label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
+.q li input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--red);flex:none}
+.q li.ok span{text-decoration:line-through;color:var(--mute)}
+.rw{font:600 14px Cinzel,serif;color:var(--gold)}
+.q .row button{flex:1 1 auto}
+.q a.cal{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;font:600 15px Cinzel,serif}
+.empty{text-align:center;color:var(--mute);font-style:italic;padding:22px 0}
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ed label{display:flex;flex-direction:column;gap:4px;font:600 13px Cinzel,serif;color:var(--mute)}
+.ed .full{grid-column:1/-1}
+.ed textarea{min-height:90px}
+@media(max-width:480px){.ed{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap jr" aria-label="Quêtes">
+  <div class="sec"><h2>Quêtes</h2><button id="newQ">+ Quête manuelle</button></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="active">En cours <span id="nA"></span></button>
+    <button role="tab" aria-selected="false" data-t="done">Terminées <span id="nD"></span></button>
+  </div>
+  <div id="newBox"></div>
+  <div id="list"></div>
+</section>
+
+<style>
+.sk{margin:28px auto 0}
+.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.s b{font-family:Cinzel,serif;font-size:16px;display:flex;justify-content:space-between}
+.s small{color:var(--mute);font-size:13px;display:block;margin-bottom:6px}
+</style>
+<section class="wrap sk" aria-label="Compétences">
+  <h2 style="font-size:26px">Compétences</h2>
+  <div class="skg" id="skills"></div>
+</section>
+
+<style>
+.shop{margin:28px auto 0}
+.shop p.lead{color:var(--mute);margin:6px 0 12px}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:8px}
+.it span{flex:1;font-family:Cinzel,serif}
+.it .x{min-width:44px;padding:0}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-height:36px;font-size:13px}
+.bk{margin:28px auto 0}
+.bk p{color:var(--mute);margin:6px 0 0}
+</style>
+<section class="wrap shop" aria-label="Marchand">
+  <h2 style="font-size:26px">Le Marchand</h2>
+  <p class="lead">Chaque quête rapporte de l'or. Fixe tes propres récompenses et paie-toi quand tu les as méritées.</p>
+  <div id="shopList"></div>
+  <form class="add" id="addR"><input id="rN" placeholder="Récompense" maxlength="60" aria-label="Récompense"><input id="rP" type="number" min="1" placeholder="Prix" aria-label="Prix en or"><button>Ajouter</button></form>
+  <div class="chips" id="chips"></div>
+</section>
+<section class="wrap bk" aria-label="Sauvegarde">
+  <h2 style="font-size:22px">Ta sauvegarde</h2>
+  <p>Ton journal vit dans ce navigateur, sur cet appareil. Rien n'est envoyé ailleurs. Télécharge une sauvegarde pour ne rien perdre ou passer sur un autre appareil.</p>
+  <div class="row"><button id="exp">Télécharger la sauvegarde</button><button id="imp">Restaurer une sauvegarde</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
+</section>
+
+<style>
+.about{margin:44px auto 0;padding-top:20px;border-top:1px solid var(--line)}
+.about h2{font-size:26px;margin-bottom:10px}
+.about h3{font-size:18px;margin:22px 0 6px}
+.about p{margin:0 0 10px;max-width:68ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+.steps b{font-family:Cinzel,serif;display:block;margin-bottom:4px;color:var(--red)}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 40px}
+footer a{color:var(--mute)}
+</style>
+<section class="wrap about">
+  <h2>C'est quoi, ce journal ?</h2>
+  <p>Une to-do list déguisée en RPG médiéval-fantastique. Au lieu d'une liste de corvées, tu tiens un journal de quêtes, comme dans Skyrim : une quête principale pour le rendez-vous important, des quêtes secondaires pour ce qu'on te demande, du divers pour le reste.</p>
+  <div class="steps">
+    <div><b>Colle un message</b>Le SMS de ton père, un mail, une note. Ou écris simplement ce que tu dois faire.</div>
+    <div><b>Le MJ crée la quête</b>Il repère la date, l'heure, le lieu, qui te la donne et les objectifs à remplir.</div>
+    <div><b>Accomplis-la</b>Coche les objectifs, gagne de l'XP et de l'or, monte tes compétences et achète tes récompenses.</div>
+  </div>
+  <h3>Comment transformer sa vie en RPG ?</h3>
+  <p>L'idée de la gamification est simple : une tâche qui rapporte quelque chose de visible donne plus envie qu'une case à cocher. Ici, chaque quête rapporte de l'XP, fait monter une compétence (Forge pour le bricolage, Éloquence pour les coups de fil, Alchimie pour la cuisine…) et remplit ta bourse. C'est toi qui fixes les récompenses au Marchand.</p>
+  <h3>C'est gratuit ? Il faut un compte ?</h3>
+  <p>Gratuit, sans compte, sans pub. Tout reste dans ton navigateur. Pense juste à télécharger une sauvegarde de temps en temps.</p>
+  <h3>Et Habitica dans tout ça ?</h3>
+  <p>Même famille, autre ambiance. Le Journal de quêtes est en français, sans inscription, et pensé pour les messages qu'on reçoit : tu colles un SMS, il devient une quête.</p>
+</section>
+<footer>Cousu main sur <a href="/">Tête vide</a> · <a href="/jeux.html">D'autres jeux</a></footer>
+
+<style>
+#pop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9}
+#pop div{text-align:center;padding:20px 26px;background:radial-gradient(closest-side,rgba(0,0,0,.9) 55%,rgba(0,0,0,0));color:#f2e8d2;opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s;max-width:92vw}
+#pop.on div{opacity:1;transform:none}
+#pop small{font:600 15px Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#d4b066}
+#pop strong{display:block;font:700 clamp(24px,7vw,38px)/1.1 Cinzel,serif;margin:8px 0}
+#pop em{display:block;height:1px;background:linear-gradient(90deg,transparent,#d4b066,transparent);margin:6px auto;width:80%}
+#toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);background:#221c16;color:#ece2cc;border:1px solid #4a3d2e;border-radius:6px;padding:6px 6px 6px 14px;display:flex;align-items:center;gap:12px;z-index:10;transition:transform .3s;max-width:calc(100vw - 24px)}
+#toast.on{transform:translate(-50%,0)}
+#toast span{white-space:nowrap}
+#toast button{background:#d9554a;color:#fff;border-color:#d9554a}
+</style>
+<div id="pop" aria-live="polite"><div><small id="pK"></small><em></em><strong id="pT"></strong><em></em><span id="pS"></span></div></div>
+<div id="toast" role="status"><span id="tT"></span><button id="tU">Annuler</button></div>
+
+<script>
+{
+const SK={forge:["Forge","Bricolage, réparations, chantier"],eloquence:["Éloquence","Appels, rendez-vous, relations"],alchimie:["Alchimie","Cuisine, repas, courses de bouche"],enchantement:["Enchantement","Création, écriture, projets perso"],guerison:["Guérison","Santé, sport, sommeil"],vol:["Vol à la tâche","Se procurer un objet, achats, démarches"]};
+const TYPES={principale:"Quête principale",secondaire:"Quête secondaire",divers:"Divers"};
+const TORD=["principale","secondaire","divers"];
+const SUGG=[["Soirée jeu vidéo sans culpabiliser",150],["Resto de mon choix",300],["Grasse matinée",80],["Petit achat plaisir",200]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let quests=[],hero={xp:0,sk:{},or:0,shop:[]},chat=[],tab="active",editing=null,ac=null;
+
+/* niveaux */
+const need=n=>50*n*(n+1);
+const lvlOf=x=>{let n=1;while(x>=need(n))n++;return n};
+const skLvl=x=>15+Math.floor((x||0)/25);
+
+/* dates */
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+function parseEch(s){const m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s||"");if(!m)return null;return{d:new Date(+m[1],m[2]-1,+m[3],m[4]?+m[4]:23,m[5]?+m[5]:59),t:!!m[4]}}
+function dayDiff(d){const a=new Date();a.setHours(0,0,0,0);const b=new Date(d);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)}
+function fmtEch(q){const p=parseEch(q.ech);if(!p)return null;const dd=dayDiff(p.d);
+ let txt=dd===0?"Aujourd'hui":dd===1?"Demain":dd===-1?"Hier":p.d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+ if(p.t)txt+=", "+fmtH(p.d);
+ const late=q.etat==="active"&&p.d<new Date();return{txt:late?"En retard · "+txt:txt,cls:late?"late":dd<=1?"soon":""}}
+const gd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+function calUrl(q){const p=parseEch(q.ech);if(!p)return"";let dates;if(p.t){const e=new Date(p.d.getTime()+36e5);dates=gd(p.d)+"T"+pad(p.d.getHours())+pad(p.d.getMinutes())+"00/"+gd(e)+"T"+pad(e.getHours())+pad(e.getMinutes())+"00"}else{const e=new Date(p.d);e.setDate(e.getDate()+1);dates=gd(p.d)+"/"+gd(e)}
+ const det=(q.objectifs||[]).map(o=>"• "+o.t).join("\n");
+ return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("⚔ "+q.titre)+"&dates="+dates+"&details="+encodeURIComponent(det)+(q.lieu?"&location="+encodeURIComponent(q.lieu):"")}
+
+/* ===== le cerveau du MJ (sans IA) ===== */
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/’/g,"'");
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const MOIS=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"];
+function findDate(txt){const n=norm(txt),now=new Date();let d=null,h=null,mi=0;
+ const tm=/\b([01]?\d|2[0-3])\s?(?:h|:)\s?([0-5]\d)?\b/.exec(n.replace(/\b\d+\s?h\s?\/\s?24\b/g,""));
+ if(tm){h=+tm[1];mi=tm[2]?+tm[2]:0}else if(/\bmidi\b/.test(n))h=12;else if(/\bce soir\b/.test(n)&&now.getHours()<19){h=19}
+ const at=o=>{const x=new Date(now);x.setDate(x.getDate()+o);return x};
+ let m;
+ if(/apres[- ]demain/.test(n))d=at(2);
+ else if(/\bdemain\b/.test(n))d=at(1);
+ else if(/aujourd'?hui|\bce (soir|matin|midi)\b|cet apres|tout a l'heure|\btout de suite\b/.test(n))d=at(0);
+ else if(m=/\bdans (\d+) jours?\b/.exec(n))d=at(+m[1]);
+ else if(m=/\b(\d{1,2})(?:er)? (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)(?: (\d{4}))?\b/.exec(n)){d=new Date(m[3]?+m[3]:now.getFullYear(),MOIS.indexOf(m[2]),+m[1]);if(!m[3]&&dayDiff(d)<0)d.setFullYear(d.getFullYear()+1)}
+ else if(m=/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/.exec(n)){let y=m[3]?+m[3]:now.getFullYear();if(y<100)y+=2000;d=new Date(y,+m[2]-1,+m[1]);if(!m[3]&&dayDiff(d)<0)d.setFullYear(d.getFullYear()+1)}
+ else if(m=new RegExp("\\b("+JOURS.join("|")+")\\b( prochain)?").exec(n)){let diff=(JOURS.indexOf(m[1])-now.getDay()+7)%7;if(diff===0&&(m[2]||(h!==null&&(h<now.getHours()||(h===now.getHours()&&mi<=now.getMinutes())))))diff=7;d=at(diff)}
+ else if(/la semaine prochaine/.test(n))d=at(7);
+ else if(m=/\ble (\d{1,2})(?:er)?\b(?! ?(?:h|:|\/))/.exec(n)){const x=+m[1];if(x>=1&&x<=31){d=new Date(now.getFullYear(),now.getMonth(),x);if(dayDiff(d)<0)d.setMonth(d.getMonth()+1)}}
+ if(!d&&h!==null){d=at(0);if(h<now.getHours()||(h===now.getHours()&&mi<=now.getMinutes()))d=at(1)}
+ if(!d)return"";return iso(d)+(h!==null?"T"+pad(h)+":"+pad(mi):"")}
+const GIVERS=[[/^(papa|pere|mon pere|daron|le daron|p'pa)$/,"Père"],[/^(maman|mere|ma mere|daronne|la daronne|m'man)$/,"Mère"],[/^(chef|patron|boss|mon chef|le patron|la patronne|ma cheffe)$/,"Le Jarl"],[/^(cherie|cheri|mon amour|bb|bebe|mon coeur|ma cherie|mon cheri)$/,"Ta moitié"]];
+function giverName(raw){const n=norm(raw.trim());for(const [r,v] of GIVERS)if(r.test(n))return v;return raw.trim().replace(/^\w/,c=>c.toUpperCase())}
+function findGiver(txt){let m=/^\s*([^:\n\d]{2,24})\s*:\s+/.exec(txt);if(m)return{g:giverName(m[1]),body:txt.slice(m[0].length)};
+ const n=norm(txt);m=/\b(mon pere|papa|ma mere|maman|mon chef|mon patron|ma cherie|mon cheri)\b/.exec(n);
+ if(m&&/\b(m'a (dit|demande)|veut|demande|attend)\b/.test(n))return{g:giverName(m[1]),body:txt};return{g:"",body:txt}}
+function findPlace(body,who){let m=/\b(au|aux|à la|à l'|a la|chez|devant|à|a|vers)\s+((?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*)(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|de|du|des|d'|la|le|l'|sur)){0,4})/.exec(body);
+ if(m){let p=m[2].replace(/\s+(de|du|des|la|le|l'|sur)$/,"");if(!/^(Je|Tu|Il|Elle|On|Et|Ok|Merci|Bisous|Pense|Salut)$/.test(p)){const pr=m[1].toLowerCase().replace(/^a$/,"à").replace(/^a la$/,"à la");return pr==="chez"?{p:"Chez "+p,pre:"chez "+p}:{p,pre:pr+" "+p}}}
+ m=/\bchez\s+((?:ma|mon|mes|ta|ton|tes|sa|son|ses)\s+[a-zà-ÿ'’-]+|[a-zà-ÿ'’-]+)/i.exec(body);
+ if(m){let w=m[1];if(/^moi$/i.test(w)&&who)w=who.replace(/^(Le|La|Ta) /,x=>x.toLowerCase());else if(/^(ce|demain|pour|et)$/i.test(w))return{p:"",pre:""};return{p:"Chez "+w,pre:"chez "+w}}
+ return{p:"",pre:""}}
+const fmtH=d=>d.getHours()+"h"+(d.getMinutes()?pad(d.getMinutes()):"");
+const deWho=w=>/^Le /.test(w)?"du "+w.slice(3):/^(La|Ta) /.test(w)?"de "+w.charAt(0).toLowerCase()+w.slice(1):"de "+w;
+const whoMid=w=>w.replace(/^(Le|La|Ta) /,x=>x.toLowerCase());
+const IRR={prends:"prendre",fais:"faire",va:"aller",vas:"aller",sors:"sortir",rends:"rendre",viens:"venir",mets:"mettre",dis:"dire",ecris:"écrire",lis:"lire",finis:"finir",choisis:"choisir",remplis:"remplir",offre:"offrir"};
+function toInf(s){const m=/^(\S+)(.*)$/.exec(s);if(!m)return s;const w=m[1],n=norm(w);if(IRR[n])return IRR[n]+m[2];
+ if(/(er|ir|re|oir)$/.test(n))return s;let inf=null;if(/(elle|ette)$/.test(n))inf=w.slice(0,-2)+"er";else if(/e$/.test(n)&&n.length>=4)inf=w.replace(/è(?=[^è]*$)/,"e").replace(/ê(?=[^ê]*$)/,"e")+"r";
+ if(inf&&INF.has(norm(inf)))return inf+m[2];return s}
+const TASKV="renouveler|renouvelle|acheter|achete|appeler|appelle|rappeler|ramener|ramene|rapporter|apporter|apporte|prendre|prends|envoyer|envoie|payer|paye|reparer|faire|fais|nettoyer|ranger|recuperer|passer|aller|rendre|rends|reserver|cuisiner|preparer|finir|terminer|imprimer|ecrire|poster|commander|chercher|trouver|laver|sortir|sors|descendre|monter|reviser|lire|repondre|signer|remplir|deposer|changer|installer|vider|arroser|promener|nourrir|telephoner|contacter|regler|verifier|amener|emmener|accompagner|offrir|inviter|organiser|planifier|choisir|vendre|retirer";
+const INF=new Set(TASKV.split("|").filter(v=>/(er|ir|re|oir)$/.test(v)));
+const STOPPRE=[/^(salut|coucou|bonjour|bonsoir|hello|hey|yo|wesh)\b[^,.!]*[,!.]?\s*/i,/^(fiston|ma fille|mon fils|mon grand|ma grande|mec|frero|frere)\s*[,!.]?\s*/i,/^(et|alors|bon|donc|aussi|sinon|puis|ok)\s*,?\s+/i,
+ /^(demain|apres-demain|après-demain|ce soir|ce matin|cet après-midi|cet apres-midi|aujourd'hui|aujourd’hui|(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)( prochain)?|la semaine prochaine|à \d{1,2}\s?h\d*|a \d{1,2}\s?h\d*)\s*,?\s*/i];
+const REQ=[/^.*?\bdemande\s+si\s+tu\s+(peux\s+)?/i,/^(est-ce que\s+|est ce que\s+)?(tu\s+)?(pourrais|peux|pourras)(-tu)?\s+/i,/^(pense|penses|n'oublie pas|n’oublie pas|oublie pas)\s+(à|a|de|d'|d’)\s*/i,/^(il\s+)?(faut|faudrait)\s+(que\s+(tu|je)\s+)?/i,/^(je|tu)\s+(dois|devrais|vais|vas)\s+/i,/^(dois|devrais)\s+/i,/^(j'ai|j’ai|on a)\s+besoin\s+(que tu\s+|de\s+|d'|d’)/i,/^(merci de|stp|s'il te plait|svp)\s+/i];
+function cleanObj(s){s=s.trim();let hit=false;
+ for(let k=0;k<3;k++)for(const r of STOPPRE)s=s.replace(r,"");
+ for(const r of REQ){if(r.test(s)){s=s.replace(r,"");hit=true;break}}
+ s=s.replace(/^(me|m'|m’)\s*/i,"").replace(/\s+(stp|svp|s'il te pla[iî]t|merci|bisous|biz)\b.*$/i,"").replace(/[\s,;:.!?]+$/,"");
+ const n=norm(s);
+ if(!hit){const m=new RegExp("\\b("+TASKV+")\\b").exec(n);if(!m)return"";s=s.slice(m.index)}
+ if(s.length<3)return"";if(s.length>90)s=s.slice(0,88).replace(/\s\S*$/,"")+"…";
+ s=toInf(s);return s.charAt(0).toUpperCase()+s.slice(1)}
+const SKW={forge:/repar|bricol|perceuse|visser|vis |monter|meuble|chantier|outil|peindre|peinture|installer|plomb|fuite|velo|voiture|garage|pneu|ampoule|etagere/,eloquence:/appel|telephon|rdv|rendez|retrouv|mail|message|repondre|reunion|entretien|negoc|anniv|inviter|contacter|voir /,alchimie:/cuisin|dessert|gateau|repas|diner|dejeuner|courses|supermarche|recette|manger|pain|boulang|apero|pizza|legume/,enchantement:/impri|3d|dessin|ecrire|article|blog|video|creer|design|histoire|filament|photo|musique|projet/,guerison:/sport|courir|footing|medecin|dentiste|kine|sommeil|dormir|marcher|pharma|salle|yoga|seance|natation|rando/,vol:/achet|achat|commander|recuper|ramen|rapport|chercher|procurer|papier|impot|banque|admin|poste|colis|caf\b|ameli|dossier|carte grise|facture|payer/};
+function findSkill(n){let best="vol",bs=0;for(const k in SKW){const c=(n.match(new RegExp(SKW[k].source,"g"))||[]).length;if(c>bs){bs=c;best=k}}return best}
+function mjParse(raw){
+ const {g,body}=findGiver(raw),n=norm(body),ech=findDate(body),pl=findPlace(body,g),lieu=pl.p;
+ const rdv=/\b(rdv|rendez[- ]vous|on se (voit|retrouve|capte|rejoint)|retrouve[- ]moi|viens|rejoins|rejoindre|reunion|entretien)\b/.test(n);
+ const sentences=body.split(/(?<=[.!?\n])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
+ const objs=[];
+ for(const s of sentences){const ns=norm(s);if(rdv&&/\b(rdv|rendez[- ]vous|on se (voit|retrouve)|retrouve[- ]moi|viens)\b/.test(ns)&&!new RegExp("\\b("+TASKV+")\\b").test(ns.replace(/\b(passer|aller|venir)\b/g,"")))continue;
+  for(const part of s.split(/\s+et\s+(?=(?:tu |me |m'|pense|n'oublie|ach|appel|ram|app|pren|pass|rap))/i)){const o=cleanObj(part);if(o&&!objs.includes(o))objs.push(o)}}
+ const who=g||"",qd=parseEch(ech);if(who)for(let i=0;i<objs.length;i++)objs[i]=objs[i].replace(/\bchez moi\b/gi,"chez "+whoMid(who));
+ if(rdv)objs.unshift("Retrouver "+(who?whoMid(who):"ton contact")+(pl.pre?" "+pl.pre:"")+(qd&&qd.t?" à "+fmtH(qd.d):""));
+ if(!objs.length){let s=body.trim();for(const r of STOPPRE)s=s.replace(r,"");s=s.replace(/[\s.!?]+$/,"");if(s.length<3)return null;objs.push(s.charAt(0).toUpperCase()+s.slice(1,90))}
+ const type=rdv&&ech?"principale":who?"secondaire":"divers";
+ const short=t=>{t=t.replace(/\s+(avant|d'ici|pour le|le \d|demain|ce soir|ce matin|cet |aujourd|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|à \d|a \d).*$/i,"");const w=t.split(/\s+/);return w.length>6?w.slice(0,6).join(" ")+"…":t};
+ const titre=rdv?(who?"Le rendez-vous "+deWho(who):pl.pre?"Rendez-vous "+pl.pre:"Un rendez-vous à honorer"):who?"La requête "+deWho(who):short(objs[0]);
+ const competence=rdv&&objs.length<2?"eloquence":findSkill(norm(objs.join(" ")+" "+(rdv?"rdv":"")));
+ const recompense=Math.min(100,15+objs.length*10+(type==="principale"?15:0));
+ const quand=qd?(dayDiff(qd.d)===0?"aujourd'hui":dayDiff(qd.d)===1?"demain":qd.d.toLocaleDateString("fr-FR",{weekday:"long"})):"";
+ const recit=rdv?`${who||"On"} m'a donné rendez-vous${pl.pre?" "+pl.pre:""}${quand?" "+quand:""}.${objs.length>1?" Mieux vaut ne pas arriver les mains vides.":" Un aventurier ne fait pas attendre."}`:who?`${who} m'a confié une tâche. Je ferais bien de m'en occuper avant que ça me retombe dessus.`:pick(["J'ai noté ça dans mon journal. Un aventurier tient parole, même envers lui-même.","Une affaire de plus à régler. Rien d'insurmontable pour quelqu'un de mon rang.","Personne ne me l'a demandé. Raison de plus pour le faire bien."]);
+ return{titre,type,donneur:who,lieu,ech,objectifs:objs.slice(0,5).map(t=>({t,ok:false})),competence,recompense,recit}}
+const STOPW=new Set("avec pour dans sans chez mais plus tout tous toute cette celle celui leur leurs elle elles nous vous ils sont etait avoir faire fait fini finie termine terminee acheter achete pris prise quete quetes bien encore aussi alors donc deja".split(" "));
+const stems=s=>new Set(norm(s).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!STOPW.has(w)).map(w=>w.slice(0,5)));
+function isReport(n){return /^(ok |bon |ca y est|c'est bon|voila |enfin )?(j'ai|j ai|c'est fait|fait :|fait,|fini|termine|j'ai fini|j'ai termine)\b/.test(n)||/\b(c'est fait|j'ai fini|j'ai termine|c'est regle|c'est bon pour)\b/.test(n)}
+function mjReport(raw){const n=norm(raw),st=stems(raw);let best=null,bs=0;
+ for(const q of quests.filter(q=>q.etat==="active")){const tq=stems(q.titre);
+  (q.objectifs||[]).forEach((o,i)=>{if(o.ok)return;let sc=0;for(const w of stems(o.t))if(st.has(w))sc++;for(const w of tq)if(st.has(w))sc+=.5;if(sc>bs){bs=sc;best={q,i}}})}
+ if(!best||bs<1)return false;
+ const {q,i}=best,whole=/\b(fini|termine|tout fait|c'est regle)\b/.test(n)&&[...stems(q.titre)].some(w=>st.has(w));
+ if(whole){addGM(pick(["Bien joué. Le journal s'en souvient.","Quête bouclée. Ta légende grandit.","Voilà une affaire réglée, voyageur."]));finish(q);return true}
+ q.objectifs[i].ok=true;
+ if(q.objectifs.every(o=>o.ok)){addGM(pick(["Dernier objectif rempli. La quête est accomplie !","Et voilà le travail. Quête terminée."]));finish(q)}
+ else{saveAll();render();const left=q.objectifs.filter(o=>!o.ok).length;addGM(`Objectif rempli : « ${q.objectifs[i].t} ». Encore ${left} pour « ${q.titre} ».`);pop("Journal mis à jour",q.titre,"","new")}
+ return true}
+const IDEAS={forge:["Réparer le truc qui traîne depuis des semaines","Resserrer toutes les vis qui bougent à la maison","Changer l'ampoule grillée","Faire le tour de la caisse à outils et ranger"],eloquence:["Appeler un proche que tu n'as pas eu depuis un mois","Répondre au message auquel tu ne réponds pas depuis trop longtemps","Proposer un verre à un ami","Envoyer un mot gentil à quelqu'un, sans raison"],alchimie:["Cuisiner un plat que tu n'as jamais fait","Préparer tes repas pour demain","Faire un dessert maison","Vider le frigo avant que ça tourne"],enchantement:["Créer quelque chose pendant 30 minutes, sans t'arrêter","Écrire une page, n'importe quoi","Finir un projet perso laissé en plan","Apprendre un truc nouveau pendant 20 minutes"],guerison:["Marcher 30 minutes dehors","Te coucher avant 23 h ce soir","Boire 1,5 litre d'eau aujourd'hui","Faire 10 minutes d'étirements"],vol:["Régler la démarche administrative que tu repousses","Ranger tes papiers importants","Revendre un objet qui ne te sert plus","Faire la liste des courses de la semaine"]};
+function mjIdea(){const ks=Object.keys(SK).sort((a,b)=>(hero.sk[a]||0)-(hero.sk[b]||0));const k=Math.random()<.7?ks[0]:pick(ks);const act=new Set(quests.filter(q=>q.etat==="active").map(q=>q.titre));
+ const pool=IDEAS[k].filter(t=>!act.has(t));const t=pick(pool.length?pool:IDEAS[k]);
+ return{titre:t,type:"divers",donneur:"Le MJ",lieu:"",ech:"",objectifs:[{t,ok:false}],competence:k,recompense:30,recit:"Le maître du jeu a posé cette quête sur ma route. Ma compétence "+SK[k][0]+" en a bien besoin."}}
+
+/* son */
+function tone(kind){try{if(!ac)return;const t=ac.currentTime,notes=kind==="done"?[392,523,659]:kind==="lvl"?[523,659,784,1046]:kind==="gold"?[880,1175]:[196,294];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.18);g.gain.linearRampToValueAtTime(.18,t+i*.18+.03);g.gain.exponentialRampToValueAtTime(.001,t+i*.18+1.4);o.connect(g).connect(ac.destination);o.start(t+i*.18);o.stop(t+i*.18+1.5)})}catch(e){}}
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+
+/* popup + toast */
+const popQ=[];let popping=false;
+function pop(k,t,s,snd){popQ.push([k,t,s,snd]);if(!popping)nextPop()}
+function nextPop(){const p=popQ.shift();if(!p){popping=false;return}popping=true;$("#pK").textContent=p[0];$("#pT").textContent=p[1];$("#pS").textContent=p[2]||"";tone(p[3]);$("#pop").classList.add("on");setTimeout(()=>{$("#pop").classList.remove("on");setTimeout(nextPop,600)},2400)}
+let undoFn=null,tTimer=0;
+function toast(t,fn){undoFn=fn;$("#tT").textContent=t;$("#toast").classList.add("on");clearTimeout(tTimer);tTimer=setTimeout(()=>{$("#toast").classList.remove("on");undoFn=null},6000)}
+$("#tU").addEventListener("click",()=>{const f=undoFn;undoFn=null;$("#toast").classList.remove("on");if(f)f()});
+
+/* stockage local */
+const LK="tv-quetes-v1";
+function load(){try{const d=JSON.parse(localStorage.getItem(LK)||"null");if(d){quests=Array.isArray(d.q)?d.q:[];hero=Object.assign({xp:0,sk:{},or:0,shop:[]},d.h||{});chat=Array.isArray(d.c)?d.c:[]}}catch(e){}}
+function saveAll(){chat=chat.slice(-40);try{localStorage.setItem(LK,JSON.stringify({q:quests,h:hero,c:chat}))}catch(e){}}
+$("#exp").addEventListener("click",()=>{const b=new Blob([JSON.stringify({app:"journal-de-quetes",v:1,date:new Date().toISOString(),q:quests,h:hero,c:chat},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="journal-de-quetes-"+iso(new Date())+".json";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
+$("#imp").addEventListener("click",()=>$("#impF").click());
+$("#impF").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.q))throw 0;const old={q:quests,h:hero,c:chat};quests=d.q;hero=Object.assign({xp:0,sk:{},or:0,shop:[]},d.h||{});chat=Array.isArray(d.c)?d.c:[];saveAll();renderChat();render();toast("Sauvegarde restaurée",()=>{quests=old.q;hero=old.h;chat=old.c;saveAll();renderChat();render()})}catch(x){toast("Fichier illisible",null)}});
+
+/* rendu */
+function renderHero(){const l=lvlOf(hero.xp),lo=l>1?need(l-1):0,hi=need(l);$("#lvl").textContent="Niveau "+l;$("#xpt").textContent=(hero.xp-lo)+" / "+(hi-lo)+" XP";$("#xpbar").style.width=Math.min(100,(hero.xp-lo)/(hi-lo)*100)+"%";
+ $("#gold").textContent=hero.or||0;$("#nDone").textContent=quests.filter(q=>q.etat==="done").length;
+ $("#skills").innerHTML=Object.entries(SK).map(([k,[n,d]])=>{const x=hero.sk[k]||0;return`<div class="s"><b>${n}<span>${skLvl(x)}</span></b><small>${d}</small><div class="bar"><i style="width:${(x%25)/25*100}%"></i></div></div>`}).join("");
+ const sh=hero.shop||[];
+ $("#shopList").innerHTML=sh.length?sh.map(r=>`<div class="it" data-r="${esc(r.id)}"><span>${esc(r.n)}</span><button data-b="buy" ${(hero.or||0)<r.p?"disabled":""}>${Number(r.p)} or</button><button class="x" data-b="rm" aria-label="Retirer">✕</button></div>`).join(""):`<p class="empty" style="padding:8px 0">Aucune récompense en vitrine. Ajoute la tienne ou pioche une idée.</p>`;
+ $("#chips").innerHTML=SUGG.filter(s=>!sh.some(r=>r.n===s[0])).map(s=>`<button type="button" data-s="${esc(s[0])}" data-p="${s[1]}">+ ${esc(s[0])} · ${s[1]}</button>`).join("")}
+function sorted(){const act=quests.filter(q=>q.etat==="active").sort((a,b)=>{const pa=parseEch(a.ech),pb=parseEch(b.ech);return(b.suivie-a.suivie)||((pa?pa.d:9e15)-(pb?pb.d:9e15))||(TORD.indexOf(a.type)-TORD.indexOf(b.type))||(b.cree-a.cree)});
+ const done=quests.filter(q=>q.etat==="done").sort((a,b)=>b.fini-a.fini).slice(0,50);return[act,done]}
+function render(){
+ const [act,done]=sorted();
+ $("#nA").textContent=act.length?"("+act.length+")":"";$("#nD").textContent=done.length?"("+done.length+")":"";
+ const t=act.find(q=>q.suivie);
+ if(t){const o=(t.objectifs||[]).find(o=>!o.ok);const e=fmtEch(t);$("#track").style.display="block";$("#trT").textContent=t.titre;$("#trO").textContent=(o?"› "+o.t:"› Tous les objectifs sont remplis")+(e?" · "+e.txt:"")}else $("#track").style.display="none";
+ renderHero();
+ if(editing)return;
+ const L=tab==="active"?act:done;
+ $("#list").innerHTML=L.length?L.map(card).join(""):`<p class="empty">${tab==="active"?"Aucune quête en cours. Parle au MJ, ou crée-en une à la main.":"Aucune quête terminée pour l'instant."}</p>`}
+function card(q){const e=fmtEch(q);
+ const m=[q.donneur&&"Donnée par "+esc(q.donneur),q.lieu&&"📍 "+esc(q.lieu),e&&`<span class="${e.cls}">🕯 ${esc(e.txt)}</span>`].filter(Boolean).join(" · ");
+ const act=q.etat==="active",cu=act&&calUrl(q);
+ return`<article class="q${q.suivie&&act?" tr":""}" data-id="${esc(q.id)}"><div class="qh"><h3>${esc(q.titre)}</h3><span class="tag">${esc(TYPES[q.type]||"Divers")}</span></div>
+ ${m?`<div class="meta">${m}</div>`:""}${q.recit?`<p class="rec">${esc(q.recit)}</p>`:""}
+ <ul>${(q.objectifs||[]).map((o,i)=>`<li class="${o.ok?"ok":""}"><label><input type="checkbox" data-o="${i}" ${o.ok?"checked":""} ${act?"":"disabled"}><span>${esc(o.t)}</span></label></li>`).join("")}</ul>
+ <div class="rw">Récompense : ${Number(q.recompense)||0} XP · ${Math.round((Number(q.recompense)||0)/2)} or · ${esc((SK[q.competence]||SK.vol)[0])}</div>
+ ${act?`<div class="row"><button class="main" data-a="done">Terminer</button><button data-a="track">${q.suivie?"Ne plus suivre":"Suivre"}</button><button data-a="edit">Modifier</button><button data-a="drop">Abandonner</button>${cu?`<a class="cal" href="${esc(cu)}" target="_blank" rel="noopener">+ Agenda</a>`:""}</div>`:`<div class="row"><button data-a="reopen">Rouvrir</button><button data-a="del">Effacer</button></div>`}</article>`}
+
+/* éditeur */
+function editor(q){const o=(q.objectifs||[]).map(x=>x.t).join("\n");
+ return`<article class="q" data-ed="${esc(q.id||"new")}"><h3 style="margin-bottom:10px">${q.id?"Modifier la quête":"Nouvelle quête"}</h3><div class="ed">
+ <label class="full">Titre<input id="eT" value="${esc(q.titre||"")}" maxlength="80"></label>
+ <label>Type<select id="eY">${TORD.map(k=>`<option value="${k}" ${q.type===k?"selected":""}>${TYPES[k]}</option>`).join("")}</select></label>
+ <label>Échéance<input id="eE" type="datetime-local" value="${esc(/T/.test(q.ech||"")?q.ech.slice(0,16):q.ech?q.ech+"T12:00":"")}"></label>
+ <label>Donneur<input id="eD" value="${esc(q.donneur||"")}" maxlength="40"></label>
+ <label>Lieu<input id="eL" value="${esc(q.lieu||"")}" maxlength="80"></label>
+ <label class="full">Objectifs (un par ligne)<textarea id="eO">${esc(o)}</textarea></label>
+ <label>Compétence<select id="eS">${Object.entries(SK).map(([k,v])=>`<option value="${k}" ${q.competence===k?"selected":""}>${v[0]}</option>`).join("")}</select></label>
+ <label>Récompense (XP)<input id="eX" type="number" min="5" max="150" value="${Number(q.recompense)||25}"></label>
+ </div><div class="row"><button class="main" data-e="save">Enregistrer</button><button data-e="cancel">Annuler</button></div></article>`}
+function openEditor(q){editing=q?q.id:"new";if(q){const el=document.querySelector(`.q[data-id="${CSS.escape(q.id)}"]`);if(el)el.outerHTML=editor(q)}else{$("#newBox").innerHTML=editor({type:"divers",competence:"vol",recompense:25});$("#eT").focus()}}
+function closeEditor(){editing=null;$("#newBox").innerHTML="";render()}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-e]");if(!b)return;
+ if(b.dataset.e==="cancel")return closeEditor();
+ const t=$("#eT").value.trim();if(!t){$("#eT").focus();return}
+ const objs=$("#eO").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ let q=editing==="new"?null:quests.find(x=>x.id===editing);
+ const old=q?(q.objectifs||[]):[];
+ const f={titre:t,type:$("#eY").value,ech:$("#eE").value||"",donneur:$("#eD").value.trim(),lieu:$("#eL").value.trim(),competence:$("#eS").value,recompense:Math.max(5,Math.min(150,+$("#eX").value||25)),objectifs:(objs.length?objs:[t]).map(s=>({t:s,ok:!!(old.find(o=>o.t===s)||{}).ok}))};
+ if(q)Object.assign(q,f);else{q=addQuest(Object.assign({recit:""},f))}
+ saveAll();closeEditor()});
+$("#newQ").addEventListener("click",()=>{if(editing)closeEditor();tabTo("active");openEditor(null)});
+function addQuest(x){const q=Object.assign({id:nid(),etat:"active",suivie:!quests.some(z=>z.etat==="active"&&z.suivie),cree:Date.now()},x);quests.push(q);unlock();pop("Quête commencée",q.titre,TYPES[q.type],"new");return q}
+
+/* actions journal */
+$("#list").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;unlock();const q=quests.find(x=>x.id===b.closest(".q").dataset.id);if(!q)return;const a=b.dataset.a;
+ if(a==="done")finish(q);
+ else if(a==="track"){const on=!q.suivie;quests.forEach(x=>{if(x!==q)x.suivie=false});q.suivie=on;saveAll();render()}
+ else if(a==="edit"){if(editing)closeEditor();openEditor(q)}
+ else if(a==="drop"||a==="del"){quests=quests.filter(x=>x!==q);saveAll();render();toast(a==="drop"?"Quête abandonnée":"Quête effacée",()=>{quests.push(q);saveAll();render()})}
+ else if(a==="reopen"){q.etat="active";q.fini=0;(q.objectifs||[]).forEach(o=>o.ok=false);saveAll();tabTo("active")}});
+$("#list").addEventListener("change",e=>{const c=e.target.closest("input[data-o]");if(!c)return;unlock();const q=quests.find(x=>x.id===c.closest(".q").dataset.id);if(!q)return;q.objectifs[+c.dataset.o].ok=c.checked;
+ if(q.objectifs.every(o=>o.ok))finish(q);else{saveAll();render()}});
+function finish(q){const snapQ=JSON.parse(JSON.stringify(q)),snapH=JSON.parse(JSON.stringify(hero));
+ const before=lvlOf(hero.xp),k=SK[q.competence]?q.competence:"vol",sb=skLvl(hero.sk[k]),xp=Math.max(5,Math.min(150,Number(q.recompense)||20)),or=Math.round(xp/2);
+ q.etat="done";q.fini=Date.now();q.suivie=false;(q.objectifs||[]).forEach(o=>o.ok=true);hero.xp+=xp;hero.or=(hero.or||0)+or;hero.sk[k]=(hero.sk[k]||0)+xp;
+ saveAll();render();pop("Quête terminée",q.titre,"+"+xp+" XP · +"+or+" or","done");
+ const sa=skLvl(hero.sk[k]);if(sa>sb)pop("Compétence améliorée",SK[k][0]+" : "+sa,"","lvl");
+ const a=lvlOf(hero.xp);if(a>before)pop("Niveau supérieur","Niveau "+a,"Ta légende grandit.","lvl");
+ toast("Quête terminée",()=>{Object.keys(q).forEach(x=>delete q[x]);Object.assign(q,snapQ);hero=snapH;saveAll();render()})}
+function tabTo(t){tab=t;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));render()}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;if(editing)closeEditor();tabTo(b.dataset.t)});
+
+/* marchand */
+$("#addR").addEventListener("submit",e=>{e.preventDefault();const n=$("#rN").value.trim(),p=Math.round(+$("#rP").value);if(!n||!(p>0))return;hero.shop=(hero.shop||[]).concat({id:nid(),n,p});$("#rN").value=$("#rP").value="";saveAll();renderHero()});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;hero.shop=(hero.shop||[]).concat({id:nid(),n:b.dataset.s,p:+b.dataset.p});saveAll();renderHero()});
+$("#shopList").addEventListener("click",e=>{const b=e.target.closest("button[data-b]");if(!b)return;unlock();const id=b.closest(".it").dataset.r,r=(hero.shop||[]).find(x=>x.id===id);if(!r)return;
+ if(b.dataset.b==="rm"){hero.shop=hero.shop.filter(x=>x!==r);saveAll();renderHero();toast("Récompense retirée",()=>{hero.shop.push(r);saveAll();renderHero()})}
+ else if((hero.or||0)>=r.p){hero.or-=r.p;saveAll();renderHero();pop("Récompense obtenue",r.n,"−"+r.p+" or","gold");toast("Achat effectué",()=>{hero.or+=r.p;saveAll();renderHero()})}});
+
+/* conversation */
+const INTRO="Voyageur. Colle-moi un message qu'on t'a envoyé, écris ce que tu dois faire, ou dis-moi ce que tu as accompli (« j'ai acheté le pain »). Je tiens ton journal.";
+function addMsg(who,txt){const d=document.createElement("div");d.className="msg "+who;if(who==="gm"){const b=document.createElement("b");b.textContent="MJ";d.append(b)}d.append(document.createTextNode(txt));$("#log").append(d);$("#log").scrollTop=1e9;return d}
+function addGM(t){addMsg("gm",t);chat.push({r:"m",t});saveAll()}
+function renderChat(){$("#log").textContent="";addMsg("gm",INTRO);chat.forEach(m=>addMsg(m.r==="u"?"me":"gm",m.t))}
+function talk(t){
+ const n=norm(t);
+ if(isReport(n)&&mjReport(t))return;
+ if(isReport(n)){addGM("Je ne retrouve pas ça dans tes quêtes en cours. Coche-le toi-même, ou dis-moi plus précisément ce que tu as fait.");return}
+ const x=mjParse(t);if(!x){addGM("Je n'ai rien compris, voyageur. Dis-moi ce que tu dois faire.");return}
+ const q=addQuest(x);saveAll();if(tab!=="active")tabTo("active");else render();
+ const e=fmtEch(q);
+ addGM(pick(q.type==="principale"?["Une quête principale ! Ne la rate pas.","Voilà qui compte. Je l'inscris en tête de ton journal.","Rendez-vous noté. Sois à l'heure, voyageur."]:q.donneur?["Encore quelqu'un qui compte sur toi. C'est noté.","Une requête de plus. Les héros ont toujours un carnet bien rempli.","Inscrit. Ne le fais pas attendre trop longtemps."]:["C'est noté dans ton journal.","Une nouvelle quête s'ouvre à toi.","Inscrit. À toi de jouer."])+(e?" Échéance : "+e.txt.toLowerCase().replace(/\.$/,"")+".":"")+(q.objectifs.length>1?` ${q.objectifs.length} objectifs à remplir.`:""))}
+$("#send").addEventListener("click",()=>{unlock();if(rec&&listening)rec.stop();const t=$("#inp").value.trim();if(!t)return;$("#inp").value="";base="";addMsg("me",t);chat.push({r:"u",t});saveAll();talk(t)});
+$("#ask").addEventListener("click",()=>{unlock();addMsg("me","Une quête, MJ !");chat.push({r:"u",t:"Une quête, MJ !"});const x=mjIdea();addQuest(x);saveAll();if(tab!=="active")tabTo("active");else render();addGM(pick(["Tiens, voilà de quoi t'occuper.","J'ai quelque chose pour toi.","Une épreuve à ta mesure."])+" « "+x.titre+" ».")});
+$("#ex").addEventListener("click",()=>{$("#inp").value="Papa : Salut fiston, rdv samedi 14h au Vieux-Port. Pense à me ramener le chargeur de la perceuse. Et ta mère demande si tu peux apporter un dessert.";$("#inp").focus()});
+$("#clr").addEventListener("click",()=>{const old=chat;chat=[];saveAll();renderChat();toast("Conversation effacée",()=>{chat=old;saveAll();renderChat()})});
+$("#inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("#send").click()});
+
+/* dictée (navigateur) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false,base="";
+if(SR){rec=new SR();rec.lang="fr-FR";rec.interimResults=true;rec.continuous=true;const m=$("#mic");m.style.display="";
+ rec.onresult=e=>{let fin="",tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}if(fin)base=(base?base+" ":"")+fin.trim();$("#inp").value=(base+(tmp?" "+tmp:"")).trim()};
+ rec.onstart=()=>{listening=true;m.classList.add("on");m.setAttribute("aria-pressed","true");m.textContent="■ Stop"};
+ rec.onend=()=>{listening=false;m.classList.remove("on");m.setAttribute("aria-pressed","false");m.textContent="🎙 Dicter"};
+ rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")m.style.display="none"};
+ m.addEventListener("click",()=>{if(listening){rec.stop();return}base=$("#inp").value.trim();try{rec.start()}catch(x){}})}
+
+/* démarrage */
+load();renderChat();render();
+setInterval(()=>{if(!editing)render()},60000);
+}
+</script>
+</body>
+</html>
