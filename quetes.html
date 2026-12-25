@@ -1,23 +1,116 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Journal de quêtes : ta vie en RPG façon Skyrim, gratuit | Tête vide</title>
-<meta name="description" content="Transforme tes tâches et tes messages en quêtes de RPG médiéval-fantastique façon Skyrim. Colle un SMS, le maître du jeu en tire une quête avec date, lieu et objectifs. XP, niveaux, compétences, or et récompenses. Gratuit, sans compte, en français.">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TRQZWVGP');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="description" content="Transforme tes tâches et tes messages en quêtes de RPG façon Skyrim. Colle un SMS, le maître du jeu en tire une quête avec date, lieu et objectifs. XP, niveaux, compétences, or et récompenses. Gratuit, sans compte.">
 <link rel="canonical" href="https://tete-vide.fr/quetes.html">
-<meta name="theme-color" content="#16120e">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/vache.png">
+<link rel="apple-touch-icon" href="/vache.png">
+<meta name="theme-color" content="#FDFCF8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tête vide">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://tete-vide.fr/quetes.html">
-<meta property="og:title" content="Journal de quêtes : ta vie en RPG façon Skyrim">
+<meta property="og:title" content="Journal de quêtes : ta vie en RPG façon Skyrim — Tête vide">
 <meta property="og:description" content="Colle un message, le maître du jeu en fait une quête. XP, niveaux, compétences et récompenses pour la vraie vie. Gratuit, sans compte.">
+<meta property="og:url" content="https://tete-vide.fr/quetes.html">
 <meta property="og:image" content="https://tete-vide.fr/quetes.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Journal de quêtes : ta vie en RPG façon Skyrim">
-<meta name="twitter:description" content="Colle un message, le maître du jeu en fait une quête. XP, niveaux, compétences et récompenses pour la vraie vie.">
+<meta name="twitter:title" content="Journal de quêtes : ta vie en RPG façon Skyrim — Tête vide">
+<meta name="twitter:description" content="Colle un message, le maître du jeu en fait une quête. XP, niveaux, compétences et récompenses pour la vraie vie. Gratuit, sans compte.">
 <meta name="twitter:image" content="https://tete-vide.fr/quetes.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journal de quêtes : ta vie en RPG façon Skyrim, gratuit — Tête vide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FDFCF8;--cream-deep:#f0e4cf;--paper:#fbf6ec;
+    --ink:#2e2218;--ink-soft:#5b4a39;
+    --orange:#a2472b;--orange-deep:#8a3a22;
+    --rule:#e0cfb0;--rule-strong:#c9b189;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2;}
+
+  header.site{padding:16px 0 0;}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:12px;}
+  .brand{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:1.15rem;letter-spacing:0.5px;text-decoration:none;color:var(--ink);}
+  .brand b{color:var(--orange-deep);}
+  .sitenav{display:flex;align-items:baseline;gap:0;}
+  .sitenav-link{font-family:'Newsreader',Georgia,serif;font-size:0.88rem;font-weight:500;letter-spacing:0.3px;color:var(--ink-soft);text-decoration:none;padding:0 12px 4px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+  .sitenav-link:hover{color:var(--orange-deep);border-bottom-color:var(--orange-deep);}
+  .sitenav-link.current{color:var(--ink);border-bottom-color:var(--ink);}
+  .sitenav-ext{font-style:italic;}
+  .topdate{font-size:0.8rem;letter-spacing:.2px;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;border-bottom:1px dotted var(--ink-soft);transition:color .2s,border-color .2s;}
+  .topdate:hover{color:var(--ink);border-color:var(--ink);}
+  /* ============ ALMANACH ============ */
+  #almanach-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(46,34,24,0.5);backdrop-filter:blur(3px);align-items:center;justify-content:center;}
+  #almanach-overlay.open{display:flex;}
+  #almanach-panel{background:var(--cream);border:1.5px solid var(--ink);max-width:480px;width:calc(100% - 48px);padding:36px 36px 32px;position:relative;max-height:82vh;overflow-y:auto;}
+  .alm-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink-soft);line-height:1;padding:0;}
+  .alm-close:hover{color:var(--orange-deep);}
+  .alm-kicker{font-family:'Newsreader',Georgia,serif;font-size:0.7rem;letter-spacing:.2px;text-transform:uppercase;color:var(--orange-deep);margin-bottom:14px;}
+  .alm-title{font-family:'Newsreader',Georgia,serif;font-size:1.7rem;font-weight:600;line-height:1.1;margin-bottom:28px;border-bottom:1px solid var(--ink);padding-bottom:18px;}
+  .alm-section{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--rule);}
+  .alm-section:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+  .alm-label{font-family:'Newsreader',Georgia,serif;font-size:0.68rem;letter-spacing:.2px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+  .alm-year{font-family:'Newsreader',Georgia,serif;font-size:2rem;font-weight:600;color:var(--orange-deep);line-height:1;margin-bottom:6px;}
+  .alm-text{font-size:0.93rem;line-height:1.65;color:var(--ink);}
+  .alm-loading{text-align:center;padding:36px 0;color:var(--ink-soft);font-size:0.9rem;}
+  .date-short{display:none;}
+  @media(max-width:520px){#almanach-panel{padding:28px 22px 24px;}}
+  @media(max-width:780px){.sitenav-link{padding:0 8px 4px;font-size:0.8rem;}}
+  @media(max-width:600px){.wrap{padding:0 20px;}.date-long{display:none;}.date-short{display:inline;}header.site{padding:10px 0 0;}.brand{font-size:0.92rem;}.topbar{padding-bottom:8px;}.topbar{flex-wrap:wrap;}.brand{order:1;}.topdate{order:2;margin-left:auto;}.sitenav{order:3;width:100%;border-top:1px solid var(--rule);padding-top:8px;margin-top:6px;justify-content:center;flex-wrap:wrap;gap:4px;}.sitenav-link{font-size:0.7rem;padding:5px 11px;border:1px solid var(--rule);border-bottom:1px solid var(--rule);}.sitenav-link.current{background:var(--ink);color:var(--cream);border-color:var(--ink);}}
+
+  .masthead{text-align:center;padding:18px 0 16px;border-bottom:1px solid var(--ink);}
+  @media(max-width:600px){.masthead{padding:30px 0 14px;}}
+  .masthead .kicker{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--ink-soft);transform:rotate(-2deg);margin-bottom:6px;}
+  .masthead h1{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:clamp(2.6rem,8vw,5.4rem);line-height:0.95;letter-spacing:-1px;}
+  .masthead h1 b{font-style:normal;font-weight:600;color:var(--orange-deep);}
+  .masthead .tagline{max-width:480px;margin:18px auto 0;font-size:1rem;color:var(--ink-soft);}
+
+
+  footer.site{border-top:1px solid var(--ink);padding:46px 0 70px;text-align:center;}
+  footer .f-brand{font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:1.6rem;color:var(--orange-deep);}
+  footer p{color:var(--ink-soft);font-size:0.9rem;margin-top:12px;max-width:460px;margin-left:auto;margin-right:auto;}
+  footer .sig{margin-top:20px;font-family:'Caveat',cursive;font-size:2rem;color:var(--ink);display:inline-block;transform:rotate(-4deg);}
+  footer .f-nav{margin-top:22px;font-size:0.82rem;}
+  footer .f-nav a{color:var(--ink-soft);text-decoration:none;margin:0 9px;border-bottom:1px dotted var(--rule-strong);}
+  footer .f-nav a:hover{color:var(--ink);}
+
+  /* ============ VACHE-MASCOTTE ============ */
+  #cow-buddy{position:fixed;right:18px;bottom:16px;z-index:150;width:74px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:opacity .25s ease;}
+  #cow-buddy.dodge{opacity:.18;pointer-events:none;}
+  #cow-buddy .cow-img{width:100%;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2));transition:transform .2s;}
+  #cow-buddy:hover .cow-img{transform:translateY(-2px) rotate(-4deg);}
+  #cow-buddy.moo .cow-img{animation:cow-jump .45s;}
+  @keyframes cow-jump{0%,100%{transform:none}40%{transform:translateY(-12px) rotate(5deg)}}
+  .cow-bubble{position:absolute;bottom:100%;right:0;margin-bottom:12px;min-width:170px;max-width:250px;width:max-content;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:10px 15px;font-family:'Caveat',cursive;font-size:1.25rem;line-height:1.05;color:var(--ink);text-align:left;opacity:0;transform:translateY(8px) scale(.96);transform-origin:bottom right;transition:opacity .3s ease,transform .3s ease;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.12);}
+  .cow-bubble.show{opacity:1;transform:none;}
+  .cow-bubble::after{content:"";position:absolute;top:100%;right:24px;border:9px solid transparent;border-top-color:var(--ink);}
+  .cow-bubble::before{content:"";position:absolute;top:100%;right:25px;border:8px solid transparent;border-top-color:#fff;margin-top:-1px;z-index:1;}
+  @media(max-width:600px){#cow-buddy{width:46px;right:8px;bottom:8px;}.cow-bubble{font-size:1.05rem;min-width:140px;}}
+</style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TBJXMCC70W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TBJXMCC70W');
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Journal de quêtes","url":"https://tete-vide.fr/quetes.html","applicationCategory":"LifestyleApplication","genre":"RPG, gamification, to-do list","operatingSystem":"Navigateur web","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Une to-do list façon RPG médiéval-fantastique : tes tâches et tes messages deviennent des quêtes avec objectifs, échéances, XP, niveaux, compétences et récompenses.","author":{"@type":"Person","name":"A.B."},"isPartOf":{"@type":"WebSite","name":"Tête vide","url":"https://tete-vide.fr/"}}
 </script>
@@ -29,204 +122,296 @@
 {"@type":"Question","name":"C'est quoi la différence avec Habitica ?","acceptedAnswer":{"@type":"Answer","text":"Le Journal de quêtes est en français, sans compte, et tourné vers les messages qu'on reçoit : tu colles un SMS et il devient une quête. L'ambiance est celle d'un RPG médiéval-fantastique à la Skyrim plutôt que du pixel art."}}
 ]}
 </script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TRQZWVGP');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#e6d7b8;--card:#efe3c8;--field:#f6eedb;--ink:#2a1f14;--mute:#6b5a44;--line:#b9a37c;--red:#8e1f1a;--gold:#8a6a1f;--me:#dfcfac;--track:#dccaa4}
-@media(prefers-color-scheme:dark){:root{--bg:#16120e;--card:#221c16;--field:#191510;--ink:#ece2cc;--mute:#a8997f;--line:#4a3d2e;--red:#d9554a;--gold:#d4b066;--me:#2e261d;--track:#0e0b08}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
-a{color:var(--red)}
-button{font:600 15px Cinzel,Georgia,serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer}
-button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-button.main{background:var(--red);color:#f6ecd6;border-color:var(--red)}
-button:disabled{opacity:.5}
-input,select,textarea{font:16px/1.4 Alegreya,Georgia,serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-height:44px}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px}
-.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:6px 0}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.sec h2{font-size:26px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .qa{max-width:780px;margin:0 auto;padding:26px 0 10px}
+  .qa h2{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:1.7rem;line-height:1.1}
+  .qa h3{font-family:'Newsreader',Georgia,serif;font-weight:600;font-size:1.22rem;line-height:1.2}
+  .qa button{font:500 0.95rem 'Newsreader',Georgia,serif;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:0;min-height:44px;padding:0 16px;cursor:pointer;transition:background .2s,color .2s}
+  .qa button:hover{background:var(--cream-deep)}
+  .qa button.main{background:var(--ink);color:var(--cream)}
+  .qa button.main:hover{background:var(--orange-deep);border-color:var(--orange-deep)}
+  .qa button:disabled{opacity:.45;cursor:default}
+  .qa button:focus-visible,.qa input:focus-visible,.qa textarea:focus-visible,.qa select:focus-visible,.qa a:focus-visible{outline:2px solid var(--orange-deep);outline-offset:2px}
+  .qa input,.qa select,.qa textarea{font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule-strong);border-radius:0;padding:10px 12px;width:100%;min-height:44px}
+  .qa .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .qa .sec{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:8px}
+  .qa section{margin-top:44px}
+  .qa .bar{flex:1;height:7px;background:var(--cream-deep);overflow:hidden}
+  .qa .bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .6s}
+  .hero{display:flex;align-items:center;gap:14px;margin-top:0!important}
+  .lvl{font:600 1.05rem 'Newsreader',Georgia,serif;white-space:nowrap}
+  .xpt{font-size:.85rem;color:var(--ink-soft);white-space:nowrap}
+  .purse{margin-top:6px;font-size:.88rem;color:var(--ink-soft);text-align:center}
+  .purse b{color:var(--orange-deep)}
+  #track{margin-top:16px;border-left:3px solid var(--orange-deep);background:var(--paper);padding:10px 16px;display:none}
+  #track small{font-family:'Caveat',cursive;font-size:1.2rem;color:var(--ink-soft)}
+  #track b{display:block;font:600 1.1rem 'Newsreader',Georgia,serif}
+  .mj{background:var(--paper);border:1px solid var(--rule);padding:20px 20px 16px}
+  #log{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:380px;overflow-y:auto}
+  .msg{padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem}
+  .msg.me{align-self:flex-end;background:var(--cream-deep);max-width:88%}
+  .msg.gm{border-left:2px solid var(--orange);font-family:'Newsreader',Georgia,serif;font-style:italic;padding-left:14px;font-size:1.05rem}
+  .msg.gm b{font-family:'Caveat',cursive;font-style:normal;font-weight:700;font-size:1.15rem;color:var(--orange-deep);display:block;line-height:1}
+  #inp{min-height:100px;resize:vertical}
+  .mj .main{flex:1 1 170px}
+  #mic{display:none}#mic.on{background:var(--orange-deep);color:var(--cream);border-color:var(--orange-deep)}
+  .note{font-size:.85rem;color:var(--ink-soft);margin-top:10px}
+  .tabs{display:flex;gap:6px;margin:14px 0}
+  .tabs button{flex:1}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--cream)}
+  .q{background:var(--paper);border:1px solid var(--rule);padding:16px 18px;margin-bottom:12px}
+  .q.tr{border-left:3px solid var(--orange-deep)}
+  .qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .tag{font-size:.72rem;letter-spacing:.3px;text-transform:uppercase;color:var(--orange-deep)}
+  .meta{color:var(--ink-soft);font-size:.9rem;margin-top:4px}
+  .meta .late{color:var(--orange-deep);font-weight:600}
+  .meta .soon{color:var(--ink);font-weight:600}
+  .rec{font-family:'Newsreader',Georgia,serif;font-style:italic;margin:8px 0;font-size:1.02rem;color:var(--ink-soft)}
+  .q ul{list-style:none;margin:8px 0}
+  .q li label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer;font-size:1rem}
+  .q li input{width:20px;height:20px;min-height:0;margin-top:5px;accent-color:var(--orange-deep);flex:none}
+  .q li.ok span{text-decoration:line-through;color:var(--ink-soft)}
+  .rw{font-size:.85rem;color:var(--orange-deep);font-weight:600}
+  .q .row button{flex:1 1 auto}
+  .q a.cal{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:500 .95rem 'Newsreader',Georgia,serif}
+  .empty{text-align:center;color:var(--ink-soft);font-style:italic;padding:22px 0}
+  .ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ed label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--ink-soft)}
+  .ed .full{grid-column:1/-1}
+  .ed textarea{min-height:90px}
+  .skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-top:14px}
+  .s{background:var(--paper);border:1px solid var(--rule);padding:10px 14px}
+  .s b{font:600 1.05rem 'Newsreader',Georgia,serif;display:flex;justify-content:space-between}
+  .s small{color:var(--ink-soft);font-size:.78rem;display:block;margin-bottom:6px;line-height:1.4}
+  .lead{color:var(--ink-soft);margin:10px 0 14px;font-size:1rem}
+  .it{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--rule);padding:8px 10px;margin-bottom:8px}
+  .it span{flex:1;font-family:'Newsreader',Georgia,serif;font-size:1.05rem}
+  .it .x{min-width:44px;padding:0}
+  .add{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .qa .chips button{min-height:36px;font-size:.85rem;border-color:var(--rule-strong)}
+  .about p{margin-top:10px;max-width:68ch;font-size:1rem}
+  .about h3{margin-top:24px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:16px 0}
+  .steps div{background:var(--paper);border:1px solid var(--rule);padding:14px;font-size:.95rem;line-height:1.55}
+  .steps b{font:600 1.08rem 'Newsreader',Georgia,serif;display:block;margin-bottom:4px;color:var(--orange-deep)}
+  @media(max-width:600px){.ed{grid-template-columns:minmax(0,1fr)}.qa{padding-top:18px}.mj{padding:16px 14px 14px}}
+  #pop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:300}
+  #pop div{text-align:center;padding:26px 34px;background:radial-gradient(closest-side,rgba(20,14,9,.92) 55%,rgba(20,14,9,0));color:#f2e8d2;opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s;max-width:92vw}
+  #pop.on div{opacity:1;transform:none}
+  #pop small{font:600 .9rem 'Newsreader',Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#e0b27a}
+  #pop strong{display:block;font:600 clamp(1.6rem,6vw,2.5rem)/1.1 'Newsreader',Georgia,serif;margin:8px 0}
+  #pop em{display:block;height:1px;background:linear-gradient(90deg,transparent,#e0b27a,transparent);margin:6px auto;width:80%}
+  #pop span{font-size:1rem}
+  #toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);background:var(--ink);color:var(--cream);padding:6px 6px 6px 16px;display:flex;align-items:center;gap:12px;z-index:310;transition:transform .3s,visibility .3s;visibility:hidden;max-width:calc(100vw - 24px);font-size:.95rem}
+  #toast.on{transform:translate(-50%,0);visibility:visible}
+  #toast span{white-space:nowrap}
+  #toast button{font:500 .95rem 'Newsreader',Georgia,serif;background:var(--orange);color:#fff;border:0;min-height:40px;padding:0 14px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.qa *,#pop div,#toast{transition:none!important}}
 </style>
 </head>
-<body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TRQZWVGP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<body><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TRQZWVGP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;max-width:760px;margin:0 auto;font:600 14px Cinzel,serif}
-.top a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-header{padding:6px 0 10px;text-align:center}
-header h1{font-size:clamp(30px,8vw,46px)}
-header p{margin:6px 0 0;color:var(--mute);font-style:italic}
-.hero{display:flex;align-items:center;gap:12px;margin-top:14px}
-.lvl{font:700 15px Cinzel,serif;white-space:nowrap}
-.bar{flex:1;height:8px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--track)}
-.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .6s}
-.xpt{font-size:14px;color:var(--mute);white-space:nowrap}
-.purse{margin-top:6px;font:600 14px Cinzel,serif;color:var(--gold)}
-#track{margin:14px 0 0;border:1px solid var(--line);border-left:4px solid var(--red);background:var(--card);padding:10px 14px;border-radius:4px;display:none;text-align:start}
-#track small{color:var(--mute);font:600 13px Cinzel,serif}
-#track b{display:block;font-family:Cinzel,serif;font-size:17px}
-</style>
-<nav class="top" aria-label="Tête vide"><a href="/">← Tête vide</a><a href="/jeux.html">Tous les jeux</a></nav>
-<header class="wrap">
-  <svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M32 4 50 14v18c0 13-8 22-18 28C22 54 14 45 14 32V14Z"/><path d="M22 26c4-6 16-6 20 0M24 34l8 10 8-10M32 18v26"/></g></svg>
-  <h1>Journal de quêtes</h1>
-  <p>Ta vie en RPG façon Skyrim. Colle un message, le maître du jeu en fait une quête.</p>
-  <div class="hero"><span class="lvl" id="lvl">Niveau 1</span><div class="bar"><i id="xpbar"></i></div><span class="xpt" id="xpt">0 / 100 XP</span></div>
-  <div class="purse"><span id="gold">0</span> pièces d'or · <span id="nDone">0</span> quêtes accomplies</div>
-  <div id="track"><small>Quête suivie</small><b id="trT"></b><span id="trO"></span></div>
+<header class="site">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="quetes.html">Journal de <b>quêtes</b></a>
+      <nav class="sitenav">
+        <a class="sitenav-link" href="index.html">Réflexions</a>
+        <a class="sitenav-link" href="histoires.html">Histoires</a>
+        <a class="sitenav-link" href="pastilles.html">Pastilles</a>
+        <a class="sitenav-link" href="jeux.html">Jeux</a>
+        <a class="sitenav-link current" href="quetes.html">Quêtes</a>
+        <a class="sitenav-link" href="plantes.html">Plantes</a>
+        <a class="sitenav-link sitenav-ext" href="lilthings3d.html">Impressions 3D</a>
+      </nav>
+      <div class="topdate" id="today"></div>
+    </div>
+  </div>
 </header>
 
-<style>
-.mj{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
-.mj h2{font-size:22px}
-#log{display:flex;flex-direction:column;gap:10px;margin:12px 0;max-height:360px;overflow-y:auto}
-.msg{padding:10px 12px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.me{align-self:flex-end;background:var(--me);max-width:88%}
-.msg.gm{border-left:3px solid var(--gold);font-style:italic;padding-left:12px}
-.msg.gm b{font:600 13px Cinzel,serif;font-style:normal;color:var(--gold);display:block}
-#inp{min-height:96px;resize:vertical}
-.mj .main{flex:1 1 160px}
-#mic{display:none}#mic.on{background:var(--red);color:#f6ecd6}
-.note{font-size:14px;color:var(--mute);margin:8px 0 0}
-</style>
-<section class="wrap mj" aria-label="Maître du jeu">
-  <div class="sec"><h2>Le Maître du Jeu</h2><button id="clr" style="min-height:36px;font-size:13px">Effacer la conversation</button></div>
-  <div class="rule"></div>
-  <div id="log"></div>
-  <textarea id="inp" aria-label="Message au maître du jeu" placeholder="Colle un message reçu, ou écris : « demain 9h appeler le garage », « j'ai acheté le dessert »…"></textarea>
-  <div class="row">
-    <button class="main" id="send">Parler au MJ</button>
-    <button id="mic" aria-pressed="false">🎙 Dicter</button>
-    <button id="ask">Une quête, MJ !</button>
-    <button id="ex">Exemple</button>
+<div class="wrap">
+  <section class="masthead">
+    <div class="kicker">Cousu main</div>
+    <h1>Journal de <b>quêtes</b></h1>
+    <p class="tagline">Ta vie en RPG façon Skyrim. Colle un message, le maître du jeu en fait une quête.</p>
+  </section>
+
+  <div class="qa">
+  <div class="hero"><span class="lvl" id="lvl">Niveau 1</span><div class="bar"><i id="xpbar"></i></div><span class="xpt" id="xpt">0 / 100 XP</span></div>
+  <div class="purse"><b id="gold">0</b> pièces d'or · <b id="nDone">0</b> quêtes accomplies</div>
+  <div id="track"><small>Quête suivie</small><b id="trT"></b><span id="trO"></span></div>
+
+  <section class="mj" aria-label="Maître du jeu">
+    <div class="sec"><h2>Le maître du jeu</h2><button id="clr" style="min-height:36px;font-size:.82rem;border-color:var(--rule-strong)">Effacer la conversation</button></div>
+    <div id="log"></div>
+    <textarea id="inp" aria-label="Message au maître du jeu" placeholder="Colle un message reçu, ou écris : « demain 9h appeler le garage », « j'ai acheté le dessert »…"></textarea>
+    <div class="row">
+      <button class="main" id="send">Parler au MJ</button>
+      <button id="mic" aria-pressed="false">🎙 Dicter</button>
+      <button id="ask">Une quête, MJ !</button>
+      <button id="ex">Exemple</button>
+    </div>
+    <p class="note">Le MJ repère les dates, heures, lieux, qui te demande quoi et ce qu'il y a à faire. Il peut se tromper : corrige avec « Modifier ».</p>
+  </section>
+
+  <section aria-label="Quêtes">
+    <div class="sec"><h2>Quêtes</h2><button id="newQ">+ Quête manuelle</button></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="active">En cours <span id="nA"></span></button>
+      <button role="tab" aria-selected="false" data-t="done">Terminées <span id="nD"></span></button>
+    </div>
+    <div id="newBox"></div>
+    <div id="list"></div>
+  </section>
+
+  <section aria-label="Compétences">
+    <div class="sec"><h2>Compétences</h2></div>
+    <div class="skg" id="skills"></div>
+  </section>
+
+  <section aria-label="Marchand">
+    <div class="sec"><h2>Le marchand</h2></div>
+    <p class="lead">Chaque quête rapporte de l'or. Fixe tes propres récompenses et paie-toi quand tu les as méritées.</p>
+    <div id="shopList"></div>
+    <form class="add" id="addR"><input id="rN" placeholder="Récompense" maxlength="60" aria-label="Récompense"><input id="rP" type="number" min="1" placeholder="Prix" aria-label="Prix en or"><button>Ajouter</button></form>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section aria-label="Sauvegarde">
+    <div class="sec"><h2>Ta sauvegarde</h2></div>
+    <p class="lead">Ton journal vit dans ce navigateur, sur cet appareil. Rien n'est envoyé ailleurs. Télécharge une sauvegarde pour ne rien perdre ou passer sur un autre appareil.</p>
+    <div class="row"><button id="exp">Télécharger la sauvegarde</button><button id="imp">Restaurer une sauvegarde</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
+  </section>
+
+  <section class="about">
+    <div class="sec"><h2>C'est quoi, ce journal ?</h2></div>
+    <p>Une to-do list déguisée en RPG médiéval-fantastique. Au lieu d'une liste de corvées, tu tiens un journal de quêtes, comme dans Skyrim : une quête principale pour le rendez-vous important, des quêtes secondaires pour ce qu'on te demande, du divers pour le reste.</p>
+    <div class="steps">
+      <div><b>Colle un message</b>Le SMS de ton père, un mail, une note. Ou écris simplement ce que tu dois faire.</div>
+      <div><b>Le MJ crée la quête</b>Il repère la date, l'heure, le lieu, qui te la donne et les objectifs à remplir.</div>
+      <div><b>Accomplis-la</b>Coche les objectifs, gagne de l'XP et de l'or, monte tes compétences et achète tes récompenses.</div>
+    </div>
+    <h3>Comment transformer sa vie en RPG ?</h3>
+    <p>L'idée de la gamification est simple : une tâche qui rapporte quelque chose de visible donne plus envie qu'une case à cocher. Ici, chaque quête rapporte de l'XP, fait monter une compétence (Forge pour le bricolage, Éloquence pour les coups de fil, Alchimie pour la cuisine…) et remplit ta bourse. C'est toi qui fixes les récompenses chez le marchand.</p>
+    <h3>C'est gratuit ? Il faut un compte ?</h3>
+    <p>Gratuit, sans compte, sans pub. Tout reste dans ton navigateur. Pense juste à télécharger une sauvegarde de temps en temps.</p>
+    <h3>Et Habitica dans tout ça ?</h3>
+    <p>Même famille, autre ambiance. Le Journal de quêtes est en français, sans inscription, et pensé pour les messages qu'on reçoit : tu colles un SMS, il devient une quête.</p>
+  </section>
   </div>
-  <p class="note">Le MJ repère les dates, heures, lieux, qui te demande quoi et ce qu'il y a à faire. Il peut se tromper : corrige avec « Modifier ».</p>
-</section>
+</div>
 
-<style>
-.jr{margin:28px auto 0}
-.tabs{display:flex;gap:6px;margin:10px 0 14px}
-.tabs button{flex:1}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.q{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}
-.q.tr{border-left:4px solid var(--red)}
-.qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.q h3{font-size:19px}
-.tag{font:600 12px Cinzel,serif;color:var(--red)}
-.meta{color:var(--mute);font-size:15px;margin:4px 0}
-.meta .late{color:var(--red);font-weight:600}
-.meta .soon{color:var(--gold);font-weight:600}
-.rec{font-style:italic;margin:6px 0}
-.q ul{list-style:none;padding:0;margin:8px 0}
-.q li label{display:flex;gap:10px;align-items:flex-start;min-height:36px;cursor:pointer}
-.q li input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--red);flex:none}
-.q li.ok span{text-decoration:line-through;color:var(--mute)}
-.rw{font:600 14px Cinzel,serif;color:var(--gold)}
-.q .row button{flex:1 1 auto}
-.q a.cal{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;font:600 15px Cinzel,serif}
-.empty{text-align:center;color:var(--mute);font-style:italic;padding:22px 0}
-.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ed label{display:flex;flex-direction:column;gap:4px;font:600 13px Cinzel,serif;color:var(--mute)}
-.ed .full{grid-column:1/-1}
-.ed textarea{min-height:90px}
-@media(max-width:480px){.ed{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="wrap jr" aria-label="Quêtes">
-  <div class="sec"><h2>Quêtes</h2><button id="newQ">+ Quête manuelle</button></div>
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-t="active">En cours <span id="nA"></span></button>
-    <button role="tab" aria-selected="false" data-t="done">Terminées <span id="nD"></span></button>
-  </div>
-  <div id="newBox"></div>
-  <div id="list"></div>
-</section>
-
-<style>
-.sk{margin:28px auto 0}
-.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
-.s{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
-.s b{font-family:Cinzel,serif;font-size:16px;display:flex;justify-content:space-between}
-.s small{color:var(--mute);font-size:13px;display:block;margin-bottom:6px}
-</style>
-<section class="wrap sk" aria-label="Compétences">
-  <h2 style="font-size:26px">Compétences</h2>
-  <div class="skg" id="skills"></div>
-</section>
-
-<style>
-.shop{margin:28px auto 0}
-.shop p.lead{color:var(--mute);margin:6px 0 12px}
-.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:8px}
-.it span{flex:1;font-family:Cinzel,serif}
-.it .x{min-width:44px;padding:0}
-.add{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chips button{min-height:36px;font-size:13px}
-.bk{margin:28px auto 0}
-.bk p{color:var(--mute);margin:6px 0 0}
-</style>
-<section class="wrap shop" aria-label="Marchand">
-  <h2 style="font-size:26px">Le Marchand</h2>
-  <p class="lead">Chaque quête rapporte de l'or. Fixe tes propres récompenses et paie-toi quand tu les as méritées.</p>
-  <div id="shopList"></div>
-  <form class="add" id="addR"><input id="rN" placeholder="Récompense" maxlength="60" aria-label="Récompense"><input id="rP" type="number" min="1" placeholder="Prix" aria-label="Prix en or"><button>Ajouter</button></form>
-  <div class="chips" id="chips"></div>
-</section>
-<section class="wrap bk" aria-label="Sauvegarde">
-  <h2 style="font-size:22px">Ta sauvegarde</h2>
-  <p>Ton journal vit dans ce navigateur, sur cet appareil. Rien n'est envoyé ailleurs. Télécharge une sauvegarde pour ne rien perdre ou passer sur un autre appareil.</p>
-  <div class="row"><button id="exp">Télécharger la sauvegarde</button><button id="imp">Restaurer une sauvegarde</button><input type="file" id="impF" accept=".json,application/json" hidden></div>
-</section>
-
-<style>
-.about{margin:44px auto 0;padding-top:20px;border-top:1px solid var(--line)}
-.about h2{font-size:26px;margin-bottom:10px}
-.about h3{font-size:18px;margin:22px 0 6px}
-.about p{margin:0 0 10px;max-width:68ch}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0}
-.steps div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
-.steps b{font-family:Cinzel,serif;display:block;margin-bottom:4px;color:var(--red)}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 16px 40px}
-footer a{color:var(--mute)}
-</style>
-<section class="wrap about">
-  <h2>C'est quoi, ce journal ?</h2>
-  <p>Une to-do list déguisée en RPG médiéval-fantastique. Au lieu d'une liste de corvées, tu tiens un journal de quêtes, comme dans Skyrim : une quête principale pour le rendez-vous important, des quêtes secondaires pour ce qu'on te demande, du divers pour le reste.</p>
-  <div class="steps">
-    <div><b>Colle un message</b>Le SMS de ton père, un mail, une note. Ou écris simplement ce que tu dois faire.</div>
-    <div><b>Le MJ crée la quête</b>Il repère la date, l'heure, le lieu, qui te la donne et les objectifs à remplir.</div>
-    <div><b>Accomplis-la</b>Coche les objectifs, gagne de l'XP et de l'or, monte tes compétences et achète tes récompenses.</div>
-  </div>
-  <h3>Comment transformer sa vie en RPG ?</h3>
-  <p>L'idée de la gamification est simple : une tâche qui rapporte quelque chose de visible donne plus envie qu'une case à cocher. Ici, chaque quête rapporte de l'XP, fait monter une compétence (Forge pour le bricolage, Éloquence pour les coups de fil, Alchimie pour la cuisine…) et remplit ta bourse. C'est toi qui fixes les récompenses au Marchand.</p>
-  <h3>C'est gratuit ? Il faut un compte ?</h3>
-  <p>Gratuit, sans compte, sans pub. Tout reste dans ton navigateur. Pense juste à télécharger une sauvegarde de temps en temps.</p>
-  <h3>Et Habitica dans tout ça ?</h3>
-  <p>Même famille, autre ambiance. Le Journal de quêtes est en français, sans inscription, et pensé pour les messages qu'on reçoit : tu colles un SMS, il devient une quête.</p>
-</section>
-<footer>Cousu main sur <a href="/">Tête vide</a> · <a href="/jeux.html">D'autres jeux</a></footer>
-
-<style>
-#pop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9}
-#pop div{text-align:center;padding:20px 26px;background:radial-gradient(closest-side,rgba(0,0,0,.9) 55%,rgba(0,0,0,0));color:#f2e8d2;opacity:0;transform:scale(.96);transition:opacity .5s,transform .5s;max-width:92vw}
-#pop.on div{opacity:1;transform:none}
-#pop small{font:600 15px Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;color:#d4b066}
-#pop strong{display:block;font:700 clamp(24px,7vw,38px)/1.1 Cinzel,serif;margin:8px 0}
-#pop em{display:block;height:1px;background:linear-gradient(90deg,transparent,#d4b066,transparent);margin:6px auto;width:80%}
-#toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);background:#221c16;color:#ece2cc;border:1px solid #4a3d2e;border-radius:6px;padding:6px 6px 6px 14px;display:flex;align-items:center;gap:12px;z-index:10;transition:transform .3s;max-width:calc(100vw - 24px)}
-#toast.on{transform:translate(-50%,0)}
-#toast span{white-space:nowrap}
-#toast button{background:#d9554a;color:#fff;border-color:#d9554a}
-</style>
 <div id="pop" aria-live="polite"><div><small id="pK"></small><em></em><strong id="pT"></strong><em></em><span id="pS"></span></div></div>
 <div id="toast" role="status"><span id="tT"></span><button id="tU">Annuler</button></div>
 
+<footer class="site">
+  <div class="wrap">
+    <div class="f-brand">Tête vide</div>
+    <p>Ta légende s'écrit une quête à la fois.</p>
+    <div class="sig">— A.B.</div>
+    <nav class="f-nav"><a href="index.html">Réflexions</a><a href="histoires.html">Histoires</a><a href="pastilles.html">Pastilles</a><a href="jeux.html">Jeux</a><a href="quetes.html">Quêtes</a><a href="plantes.html">Plantes</a><a href="lilthings3d.html">Impressions 3D</a><a href="apropos.html">À propos</a></nav>
+  </div>
+</footer>
+
+<script>
+  const months=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  const now=new Date();
+  const shortMonths=["jan.","fév.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+  document.getElementById("today").innerHTML = '<span class="date-long">'+now.getDate()+" "+months[now.getMonth()]+" "+now.getFullYear()+'</span><span class="date-short">'+now.getDate()+" "+shortMonths[now.getMonth()]+'</span>';
+  const todayEl = document.getElementById("today");
+  todayEl.title = "Ce jour dans l'histoire";
+  todayEl.onclick = openAlmanach;
+  async function openAlmanach(){
+    document.getElementById("almanach-overlay").classList.add("open");
+    document.getElementById("alm-title").textContent = now.getDate()+" "+months[now.getMonth()];
+    document.getElementById("alm-content").innerHTML = '<div class="alm-loading">Chargement…</div>';
+    try {
+      const m = now.getMonth()+1, d = now.getDate();
+      const base = "https://fr.wikipedia.org/api/rest_v1/feed/onthisday";
+      const [r1,r2,r3] = await Promise.all([fetch(base+"/events/"+m+"/"+d),fetch(base+"/births/"+m+"/"+d),fetch(base+"/deaths/"+m+"/"+d)]);
+      const [evData,birthData,deathData] = await Promise.all([r1.json(),r2.json(),r3.json()]);
+      const pick = arr => arr&&arr.length ? arr[Math.floor(Math.random()*Math.min(arr.length,8))] : null;
+      const ev=pick(evData.events), birth=pick(birthData.births), death=pick(deathData.deaths);
+      let html='';
+      if(ev)    html+=almBlock('Événement',ev);
+      if(birth) html+=almBlock('Naissance',birth);
+      if(death) html+=almBlock('Décès',death);
+      document.getElementById("alm-content").innerHTML = html||'<div class="alm-loading">Aucune donnée.</div>';
+    } catch(e) {
+      document.getElementById("alm-content").innerHTML = '<div class="alm-loading">Impossible de charger les données.</div>';
+    }
+  }
+  function almBlock(label,item){
+    return '<div class="alm-section"><div class="alm-label">'+label+'</div><div class="alm-year">'+item.year+'</div><div class="alm-text">'+item.text+'</div></div>';
+  }
+  function closeAlmanach(e){
+    if(!e||e.target===document.getElementById("almanach-overlay"))
+      document.getElementById("almanach-overlay").classList.remove("open");
+  }
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("almanach-overlay").classList.remove("open");});
+</script>
+
+<!-- Almanach overlay -->
+<div id="almanach-overlay" onclick="closeAlmanach(event)">
+  <div id="almanach-panel">
+    <button class="alm-close" onclick="closeAlmanach()">×</button>
+    <div class="alm-kicker">Ce jour dans l’histoire</div>
+    <div class="alm-title" id="alm-title"></div>
+    <div id="alm-content"><div class="alm-loading">Chargement…</div></div>
+  </div>
+</div>
+
+<a id="zen-btn" href="zen.html" title="Un moment pour respirer" aria-label="Pause respiration"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6C9.4 7 9.4 12 12 16.4 14.6 12 14.6 7 12 3.6Z"/><path d="M12 16.4C8.2 16.4 4.6 13.6 3.4 9.4 7.2 9.2 10.4 11.4 12 16.4Z"/><path d="M12 16.4C15.8 16.4 19.4 13.6 20.6 9.4 16.8 9.2 13.6 11.4 12 16.4Z"/><path d="M6.5 19.6H17.5"/></svg><span>Zen</span></a>
+<style>
+#zen-btn{position:fixed;left:14px;bottom:16px;z-index:150;display:inline-flex;align-items:center;gap:8px;padding:10px 19px 10px 14px;border-radius:999px;background:linear-gradient(165deg,#4b7f72 0%,#33635a 100%);color:#f7f2e7;font-family:'Newsreader',Georgia,serif;font-size:1rem;font-weight:600;letter-spacing:.5px;text-decoration:none;border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 22px rgba(36,66,60,.32),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .2s,box-shadow .2s;}
+#zen-btn::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:1.5px solid rgba(75,127,114,.55);opacity:0;pointer-events:none;animation:zen-ring 5.5s ease-in-out infinite;}
+#zen-btn .zi{width:22px;height:22px;fill:rgba(255,255,255,.2);stroke:#f7f2e7;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+#zen-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(36,66,60,.4),inset 0 1px 0 rgba(255,255,255,.25);}
+@keyframes zen-ring{0%,100%{transform:scale(1);opacity:0}50%{transform:scale(1.1,1.28);opacity:.7}}
+@media(prefers-reduced-motion:reduce){#zen-btn::after{animation:none}}
+@media(max-width:600px){#zen-btn{left:10px;bottom:10px;font-size:.92rem;padding:9px 16px 9px 12px;}#zen-btn .zi{width:20px;height:20px;}}
+</style>
+<div id="cow-buddy" aria-label="La vache de la maison" title="Clique-moi">
+  <div class="cow-bubble" id="cow-bubble"></div>
+  <img src="vache.png" alt="Une vache" class="cow-img" draggable="false">
+</div>
+<script>
+(function(){
+  const cow=document.getElementById('cow-buddy'), bubble=document.getElementById('cow-bubble');
+  if(!cow) return;
+  const PENSEES=[
+    "L'alcool, c'est pas un trait de personnalité.",
+    "Seul sur un chemin qui ne va nulle part.",
+    "Personne ne va vraiment, profondément bien.",
+    "C'est moi qui veux ça, ou le marché qui me le souffle ?",
+    "La beauté est gâchée par la méchanceté de l'âme.",
+    "Être sûr de soi, c'est peut-être juste stagner.",
+    "Un conseil ne sert à rien tant qu'il vient de l'extérieur.",
+    "On veut tous être différents. Et on se justifie.",
+    "Pourquoi c'est fatigant, la route ?",
+    "Sommes-nous en train de changer de dieu ?",
+    "Je cherche une raison de râler.",
+    "Aimer quelqu'un pour ce qu'il est… ça veut dire quoi ?",
+    "On endort le vide, on croit le remplir.",
+    "T'as un peu faim, peut-être ?",
+    "Reviens quand tu veux.",
+    "Meuh."
+  ];
+  const MOOS=["meuh1.mp3","meuh2.mp3","meuh3.mp3","meuh4.mp3"];
+  let i=Math.floor(Math.random()*PENSEES.length), timer;
+  function say(t){ bubble.textContent=t; bubble.classList.add('show'); clearTimeout(timer); timer=setTimeout(()=>bubble.classList.remove('show'), 6500); }
+  function next(){ i=(i + 1 + Math.floor(Math.random()*(PENSEES.length-1))) % PENSEES.length; say(PENSEES[i]); }
+  cow.addEventListener('click', ()=>{ cow.classList.remove('moo'); void cow.offsetWidth; cow.classList.add('moo'); try{ new Audio(MOOS[Math.floor(Math.random()*MOOS.length)]).play().catch(()=>{}); }catch(e){} next(); });
+  setTimeout(()=>say(PENSEES[i]), 2600);
+  setInterval(()=>{ if(!document.hidden) next(); }, 15000);
+  let _cowST;
+  window.addEventListener('scroll',()=>{ cow.classList.add('dodge'); clearTimeout(_cowST); _cowST=setTimeout(()=>cow.classList.remove('dodge'),450); },{passive:true});
+})();
+</script>
 <script>
 {
 const SK={forge:["Forge","Bricolage, réparations, chantier"],eloquence:["Éloquence","Appels, rendez-vous, relations"],alchimie:["Alchimie","Cuisine, repas, courses de bouche"],enchantement:["Enchantement","Création, écriture, projets perso"],guerison:["Guérison","Santé, sport, sommeil"],vol:["Vol à la tâche","Se procurer un objet, achats, démarches"]};
